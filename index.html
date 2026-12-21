@@ -7,7 +7,7 @@
 <meta name="description" content="A beginner-friendly reference for Minecraft 1.16.1 RSG and MCSR Ranked: splits, inventory checkpoints, bastion, fortress, blind, stronghold, End fight, and practice drills.">
 <style>
 :root{
-  --bg:#14100d; --panel:#211a14; --panel2:#2a2118; --line:#4a3a28;
+  --bg:#0b0f0c; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07); --line:rgba(255,255,255,.10);
   --text:#f2e9d8; --muted:#c9b896; --grass:#5fae3f; --grass2:#7ed957;
   --dirt:#8a5a33; --gold:#f7c948; --diamond:#5ff2e0; --red:#e05252;
   --stone:#8d8d8d;
@@ -16,55 +16,52 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  background-image:radial-gradient(#241b12 1px,transparent 1px);background-size:22px 22px;}
+  background-image:radial-gradient(900px 500px at 80% -10%,#2e5d2744,transparent 60%),radial-gradient(800px 500px at 0% 20%,#7a4a1e33,transparent 60%);}
 a{color:var(--diamond)}
-header{position:sticky;top:0;z-index:20;background:#1b140e;border-bottom:4px solid var(--grass);
-  box-shadow:0 4px 0 #00000055}
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,12,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
-.logo{font-family:"Courier New",monospace;font-weight:900;letter-spacing:1px;font-size:22px;color:#fff;
-  text-shadow:3px 3px 0 #2c4a1e}
+.logo{font-weight:900;letter-spacing:-.5px;font-size:22px;color:#fff}
 .logo span{color:var(--grass2)}
 .tag{color:var(--muted);font-size:13px}
 .search{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 input[type=search],input[type=text],textarea,select{background:#0f0c09;color:var(--text);
-  border:2px solid var(--line);border-radius:4px;padding:9px 11px;font:inherit}
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
 input[type=search]{min-width:230px}
-button{background:var(--grass);color:#10240a;border:0;border-bottom:4px solid #2c4a1e;
-  padding:9px 14px;font-weight:800;border-radius:4px;cursor:pointer;font:inherit}
+button{background:linear-gradient(180deg,var(--grass2),var(--grass));color:#10240a;border:0;padding:10px 16px;font-weight:800;border-radius:999px;cursor:pointer;font:inherit;transition:transform .15s,filter .15s}button:hover{transform:translateY(-1px);filter:brightness(1.07)}
 button:hover{background:var(--grass2)}
-button.ghost{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-bottom-width:4px}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:22px;padding:22px 18px 60px}
-nav{position:sticky;top:86px;align-self:start;background:var(--panel);border:2px solid var(--line);
-  border-radius:6px;padding:14px;box-shadow:6px 6px 0 #00000044}
+nav{position:sticky;top:86px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(10px)}
 nav h3{margin:4px 0 10px;font-family:"Courier New",monospace;color:var(--gold);font-size:14px;letter-spacing:1px}
-nav a{display:block;color:var(--text);text-decoration:none;padding:7px 8px;border-radius:4px;font-size:14.5px}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:12px;font-size:14.5px;font-weight:600;transition:all .15s}nav a.active{background:#7ed95722;color:var(--grass2)}
 nav a:hover{background:var(--panel2);color:var(--grass2)}
 main{min-width:0}
-.hero{background:linear-gradient(180deg,#3f7d2c 0 26%,#6b4423 26% 100%);
-  border:3px solid #000;border-radius:8px;padding:30px 28px;box-shadow:8px 8px 0 #00000055;margin-bottom:22px}
-.hero h1{margin:0 0 8px;font-family:"Courier New",monospace;font-size:clamp(28px,5vw,46px);
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:64px 40px 40px;margin-bottom:22px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/hero.webp) center/cover;filter:saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(5,10,6,.88) 88%)}
+.hero>*{position:relative;z-index:1}
+.items{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.items img{width:52px;height:52px;image-rendering:pixelated;background:rgba(0,0,0,.45);border:1px solid #ffffff33;border-radius:14px;padding:6px;backdrop-filter:blur(6px)}td img.ic{width:34px;height:34px;image-rendering:pixelated;vertical-align:middle;margin-right:8px}
+.banner{width:100%;height:220px;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin:6px 0 18px}
+.hero h1{margin:0 0 8px;font-size:clamp(38px,6vw,64px);letter-spacing:-1.5px;
   color:#fff;text-shadow:4px 4px 0 #00000088;line-height:1.05}
 .hero p{max-width:760px;margin:0;color:#fff8e7;font-size:17px;text-shadow:1px 1px 0 #00000066}
 .route{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.route span{background:#00000055;border:2px solid #ffffff44;padding:6px 10px;border-radius:4px;
-  font-family:"Courier New",monospace;font-weight:700;font-size:13.5px}
-section{background:var(--panel);border:2px solid var(--line);border-radius:8px;
-  padding:24px 26px;margin-bottom:22px;box-shadow:6px 6px 0 #00000044}
-section h2{margin:0 0 6px;font-family:"Courier New",monospace;font-size:27px;color:#fff;
-  text-shadow:3px 3px 0 #00000066}
-section h3{color:var(--gold);font-family:"Courier New",monospace;margin:22px 0 8px}
+.route span{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid #ffffff33;padding:7px 13px;border-radius:999px;font-weight:700;font-size:13.5px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 32px;margin-bottom:22px;scroll-margin-top:96px}
+section h2{margin:0 0 6px;font-size:30px;letter-spacing:-.8px;color:#fff}
+section h3{color:var(--gold);margin:24px 0 8px;font-size:19px}
 .lede{color:var(--muted);margin-top:0}
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--panel2);color:var(--gold);font-family:"Courier New",monospace}
+th{background:var(--panel2);color:var(--gold)}
 tr:nth-child(even) td{background:#ffffff08}
 ul{padding-left:22px} li{margin:5px 0}
 .callout{border-left:6px solid var(--gold);background:#f7c94814;padding:12px 16px;border-radius:4px;margin:16px 0}
 .callout.green{border-color:var(--grass2);background:#7ed95714}
 .callout.red{border-color:var(--red);background:#e0525214}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--panel2);border:2px solid var(--line);border-radius:6px;padding:16px}
-.card h4{margin:0 0 8px;color:var(--grass2);font-family:"Courier New",monospace}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-2px);border-color:#7ed95755}
+.card h4{margin:0 0 8px;color:var(--grass2)}
 code{background:#0f0c09;border:1px solid var(--line);padding:1px 6px;border-radius:3px;color:var(--diamond)}
 .check{list-style:none;padding:0}
 .check li{display:flex;gap:10px;align-items:flex-start;background:#ffffff06;
@@ -120,6 +117,9 @@ footer{max-width:1240px;margin:auto;padding:0 18px 50px;color:var(--muted);font-
     <span>Overworld loot</span><span>→ Nether</span><span>→ Bastion</span><span>→ Fortress</span>
     <span>→ Blind</span><span>→ Stronghold</span><span>→ End</span><span>→ 🛏️💥 Dragon</span>
   </div>
+  <div class="items" aria-hidden="true">
+      <img src="assets/items/iron_pickaxe.png" alt=""><img src="assets/items/water_bucket.png" alt=""><img src="assets/items/flint_and_steel.png" alt=""><img src="assets/items/red_bed.png" alt=""><img src="assets/items/gold_ingot.png" alt=""><img src="assets/items/ender_pearl.png" alt=""><img src="assets/items/obsidian.png" alt=""><img src="assets/items/blaze_rod.png" alt=""><img src="assets/items/ender_eye.png" alt="">
+    </div>
 </div>
 
 <section id="start" data-search="start beginner route overview iron">
@@ -239,14 +239,15 @@ footer{max-width:1240px;margin:auto;padding:0 18px 50px;color:var(--muted);font-
 
 <section id="bastion" data-search="bastion piglin barter gold pearls obsidian string fire resistance housing bridge stables treasure e-ray">
   <h2>🐷 Bastion</h2>
+  <img class="banner" src="assets/bastion.webp" alt="Voxel bastion in a fiery cavern" loading="lazy">
   <p class="lede">Turn gold blocks into pearls, obsidian, string, and fire resistance — then leave. Loot the checklist, not the whole bastion.</p>
   <table>
     <tr><th>Item</th><th>Minimum</th><th>Comfortable</th><th>Why</th></tr>
-    <tr><td>Ender pearls</td><td>12</td><td>16+</td><td>12 for eyes, extras for travel</td></tr>
-    <tr><td>Obsidian</td><td>10</td><td>20</td><td>Blind portal + spare</td></tr>
-    <tr><td>String</td><td>24</td><td>48</td><td>12 string = 1 bed</td></tr>
+    <tr><td><img class="ic" src="assets/items/ender_pearl.png" alt="">Ender pearls</td><td>12</td><td>16+</td><td>12 for eyes, extras for travel</td></tr>
+    <tr><td><img class="ic" src="assets/items/obsidian.png" alt="">Obsidian</td><td>10</td><td>20</td><td>Blind portal + spare</td></tr>
+    <tr><td><img class="ic" src="assets/items/string.png" alt="">String</td><td>24</td><td>48</td><td>12 string = 1 bed</td></tr>
     <tr><td>Fire resistance</td><td>0</td><td>1 potion</td><td>Blaze fight safety</td></tr>
-    <tr><td>Crying obsidian</td><td>0</td><td>6+</td><td>Respawn anchors</td></tr>
+    <tr><td><img class="ic" src="assets/items/crying_obsidian.png" alt="">Crying obsidian</td><td>0</td><td>6+</td><td>Respawn anchors</td></tr>
   </table>
   <p><strong>Bed math:</strong> 4 string → 1 wool, 3 wool → 1 bed, so <strong>12 string = 1 bed</strong>. Village 4 beds + 48 string = 8 beds total.</p>
   <p><strong>Gold math:</strong> 1 gold block = 9 barters; ~8 blocks ≈ 72 barters. In Ranked, barter RNG is standardized — obsidian and pearl trades are guaranteed within the first 72 barters, so keep trading through a dry streak. In RSG pearls are ~2.2% per barter; extra gold is insurance.</p>
@@ -297,6 +298,7 @@ footer{max-width:1240px;margin:auto;padding:0 18px 50px;color:var(--muted);font-
 
 <section id="stronghold" data-search="stronghold portal room end dragon one cycle beds anchors crystals">
   <h2>👁️ Stronghold &amp; End Fight</h2>
+  <img class="banner" src="assets/end.webp" alt="Voxel dragon circling obsidian pillars" loading="lazy">
   <ul>
     <li>Mark visited corridors; check staircases both ways; don't dig through walls unless you hear silverfish.</li>
     <li>Eyes needed = 12 minus pre-filled frames (10% each). Count before panicking.</li>
@@ -381,7 +383,7 @@ footer{max-width:1240px;margin:auto;padding:0 18px 50px;color:var(--muted);font-
     <li><a href="http://maskers.xyz/sq-settings">SeedQueue settings calculator</a></li>
     <li><a href="https://www.speedrun.com/mc?rules=game">speedrun.com rules</a></li>
   </ul>
-  <p class="lede">Unofficial fan reference. Not affiliated with Mojang, Microsoft, MCSR Ranked, or the guide authors.</p>
+  <p class="lede">Unofficial fan reference, not affiliated with or endorsed by Mojang, Microsoft, MCSR Ranked, or the guide authors. Minecraft item images are trademarks/assets of Mojang/Microsoft, shown for identification in a non-commercial fan guide.</p>
   <div class="notes" data-notes="links"></div>
 </section>
 </main>
@@ -443,6 +445,16 @@ document.getElementById('logForm').addEventListener('submit',e=>{
   state.log.unshift(d); save(); renderLog(); e.target.reset();
 });
 renderLog();
+
+// Scrollspy
+const links=[...document.querySelectorAll('nav a')];
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting) links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));
+}),{rootMargin:'-30% 0px -60% 0px'}).observe && document.querySelectorAll('main section').forEach(sec=>{
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting) links.forEach(a=>a.classList.toggle('active',a.hash==='#'+sec.id));
+  }),{rootMargin:'-30% 0px -60% 0px'}).observe(sec);
+});
 
 // Search filter
 const q=document.getElementById('q');
