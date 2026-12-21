@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCSR Bible — Minecraft 1.16 Speedrunning for Beginners</title>
+<meta name="description" content="A beginner-friendly reference for Minecraft 1.16.1 RSG and MCSR Ranked: splits, inventory checkpoints, bastion, fortress, blind, stronghold, End fight, and practice drills.">
+<style>
+:root{
+  --bg:#14100d; --panel:#211a14; --panel2:#2a2118; --line:#4a3a28;
+  --text:#f2e9d8; --muted:#c9b896; --grass:#5fae3f; --grass2:#7ed957;
+  --dirt:#8a5a33; --gold:#f7c948; --diamond:#5ff2e0; --red:#e05252;
+  --stone:#8d8d8d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background-image:radial-gradient(#241b12 1px,transparent 1px);background-size:22px 22px;}
+a{color:var(--diamond)}
+header{position:sticky;top:0;z-index:20;background:#1b140e;border-bottom:4px solid var(--grass);
+  box-shadow:0 4px 0 #00000055}
+.bar{max-width:1240px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{font-family:"Courier New",monospace;font-weight:900;letter-spacing:1px;font-size:22px;color:#fff;
+  text-shadow:3px 3px 0 #2c4a1e}
+.logo span{color:var(--grass2)}
+.tag{color:var(--muted);font-size:13px}
+.search{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+input[type=search],input[type=text],textarea,select{background:#0f0c09;color:var(--text);
+  border:2px solid var(--line);border-radius:4px;padding:9px 11px;font:inherit}
+input[type=search]{min-width:230px}
+button{background:var(--grass);color:#10240a;border:0;border-bottom:4px solid #2c4a1e;
+  padding:9px 14px;font-weight:800;border-radius:4px;cursor:pointer;font:inherit}
+button:hover{background:var(--grass2)}
+button.ghost{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-bottom-width:4px}
+.layout{max-width:1240px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:22px;padding:22px 18px 60px}
+nav{position:sticky;top:86px;align-self:start;background:var(--panel);border:2px solid var(--line);
+  border-radius:6px;padding:14px;box-shadow:6px 6px 0 #00000044}
+nav h3{margin:4px 0 10px;font-family:"Courier New",monospace;color:var(--gold);font-size:14px;letter-spacing:1px}
+nav a{display:block;color:var(--text);text-decoration:none;padding:7px 8px;border-radius:4px;font-size:14.5px}
+nav a:hover{background:var(--panel2);color:var(--grass2)}
+main{min-width:0}
+.hero{background:linear-gradient(180deg,#3f7d2c 0 26%,#6b4423 26% 100%);
+  border:3px solid #000;border-radius:8px;padding:30px 28px;box-shadow:8px 8px 0 #00000055;margin-bottom:22px}
+.hero h1{margin:0 0 8px;font-family:"Courier New",monospace;font-size:clamp(28px,5vw,46px);
+  color:#fff;text-shadow:4px 4px 0 #00000088;line-height:1.05}
+.hero p{max-width:760px;margin:0;color:#fff8e7;font-size:17px;text-shadow:1px 1px 0 #00000066}
+.route{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.route span{background:#00000055;border:2px solid #ffffff44;padding:6px 10px;border-radius:4px;
+  font-family:"Courier New",monospace;font-weight:700;font-size:13.5px}
+section{background:var(--panel);border:2px solid var(--line);border-radius:8px;
+  padding:24px 26px;margin-bottom:22px;box-shadow:6px 6px 0 #00000044}
+section h2{margin:0 0 6px;font-family:"Courier New",monospace;font-size:27px;color:#fff;
+  text-shadow:3px 3px 0 #00000066}
+section h3{color:var(--gold);font-family:"Courier New",monospace;margin:22px 0 8px}
+.lede{color:var(--muted);margin-top:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--gold);font-family:"Courier New",monospace}
+tr:nth-child(even) td{background:#ffffff08}
+ul{padding-left:22px} li{margin:5px 0}
+.callout{border-left:6px solid var(--gold);background:#f7c94814;padding:12px 16px;border-radius:4px;margin:16px 0}
+.callout.green{border-color:var(--grass2);background:#7ed95714}
+.callout.red{border-color:var(--red);background:#e0525214}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel2);border:2px solid var(--line);border-radius:6px;padding:16px}
+.card h4{margin:0 0 8px;color:var(--grass2);font-family:"Courier New",monospace}
+code{background:#0f0c09;border:1px solid var(--line);padding:1px 6px;border-radius:3px;color:var(--diamond)}
+.check{list-style:none;padding:0}
+.check li{display:flex;gap:10px;align-items:flex-start;background:#ffffff06;
+  border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:7px 0}
+.check input{width:18px;height:18px;accent-color:var(--grass);margin-top:2px;flex:none}
+.notes{margin-top:20px;border-top:2px dashed var(--line);padding-top:16px}
+.notes label{font-family:"Courier New",monospace;color:var(--gold);font-weight:700;display:block;margin-bottom:8px}
+.notes textarea{width:100%;min-height:84px;resize:vertical}
+.saved{color:var(--muted);font-size:12.5px;margin-top:6px}
+.hidden{display:none!important}
+footer{max-width:1240px;margin:auto;padding:0 18px 50px;color:var(--muted);font-size:13.5px}
+.logform{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+@media(max-width:860px){.layout{grid-template-columns:1fr}nav{position:static}
+  .search{margin-left:0;width:100%}input[type=search]{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div>
+      <div class="logo">⛏️ MCSR <span>BIBLE</span></div>
+      <div class="tag">Minecraft 1.16.1 RSG + Ranked · beginner reference</div>
+    </div>
+    <div class="search">
+      <input type="search" id="q" placeholder="Search the bible… (try: beds, blind, village)" aria-label="Search">
+      <button class="ghost" id="exportBtn" type="button">Export my notes</button>
+      <button class="ghost" id="importBtn" type="button">Import</button>
+      <input type="file" id="importFile" accept="application/json" class="hidden">
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<nav aria-label="Sections">
+  <h3>SECTIONS</h3>
+  <a href="#start">🏁 Start Here</a>
+  <a href="#setup">🛠️ Setup</a>
+  <a href="#splits">⏱️ Splits &amp; Baselines</a>
+  <a href="#overworld">🌳 Overworld Seeds</a>
+  <a href="#bastion">🐷 Bastion</a>
+  <a href="#fortress">🔥 Fortress &amp; Blind</a>
+  <a href="#stronghold">👁️ Stronghold &amp; End</a>
+  <a href="#practice">🎯 Practice Plan</a>
+  <a href="#log">📓 My Progress Log</a>
+  <a href="#links">🔗 Links</a>
+</nav>
+
+<main>
+<div class="hero">
+  <h1>Beat Minecraft, fast.</h1>
+  <p>The whole 1.16 speedrun on one page: what to grab, when to leave, and what time to aim for at every checkpoint — written for complete beginners. Your notes and checklists save in your own browser.</p>
+  <div class="route">
+    <span>Overworld loot</span><span>→ Nether</span><span>→ Bastion</span><span>→ Fortress</span>
+    <span>→ Blind</span><span>→ Stronghold</span><span>→ End</span><span>→ 🛏️💥 Dragon</span>
+  </div>
+</div>
+
+<section id="start" data-search="start beginner route overview iron">
+  <h2>🏁 Start Here</h2>
+  <p class="lede">Every run is the same skeleton. Learn the skeleton first; speed comes from repeating it.</p>
+  <ol>
+    <li><strong>Overworld:</strong> get at least <strong>7 iron</strong> — bucket (3) + iron pickaxe (3) + flint &amp; steel (1) — plus food, beds, blocks, boat.</li>
+    <li><strong>Enter the Nether</strong> by casting a portal at a lava pool (10 obsidian, corners skipped) or completing a ruined portal.</li>
+    <li><strong>Bastion:</strong> mine gold blocks, barter with piglins for pearls, obsidian, string, fire resistance.</li>
+    <li><strong>Fortress:</strong> kill blazes for <strong>6 rods minimum, 7 comfortable</strong>.</li>
+    <li><strong>Blind travel:</strong> build your exit portal at stronghold-ring coordinates instead of walking home.</li>
+    <li><strong>Measure eyes</strong> with Ninjabrain Bot, dig into the stronghold, fill the portal.</li>
+    <li><strong>End:</strong> explode beds at the dragon's head while she perches (one-cycle), then enter the exit portal.</li>
+  </ol>
+  <div class="callout green"><strong>Beginner mindset:</strong> finish runs. A slow completion teaches every split; resetting at minute 3 teaches only minute 3. In Ranked, never reset on pace — your opponent has the same seed.</div>
+  <div class="notes" data-notes="start"></div>
+</section>
+
+<section id="setup" data-search="setup prism mods toolscreen ninjabrain seedqueue settings hotkeys sensitivity fov">
+  <h2>🛠️ Setup</h2>
+  <p class="lede">One-time setup. Do it once, properly, then never touch it mid-grind.</p>
+  <div class="grid">
+    <div class="card"><h4>Version &amp; launcher</h4>
+      <p>Minecraft <strong>Java 1.16.1</strong>, Easy, cheats off — 1.16.1 because piglin bartering gives pearls + obsidian. Use <strong>Prism Launcher</strong> with a dedicated instance; separate instances for RSG and Ranked.</p></div>
+    <div class="card"><h4>Legal mods</h4>
+      <p>Only leaderboard-legal mods: Sodium, Lithium, Starlight, Atum, SeedQueue, WorldPreview, FastReset, StandardSettings, SpeedRunIGT, SleepBackground, LazyDFU. Check the <a href="https://mods.tildejustin.dev/">legal mods list</a>. Easiest path: install the official random-seed / Ranked modpack.</p></div>
+    <div class="card"><h4>Java &amp; RAM</h4>
+      <p>Java <strong>17–22</strong> (21 is the usual pick) with compatibility checks skipped in Prism. RAM depends on SeedQueue size — use the <a href="http://maskers.xyz/sq-settings">SeedQueue calculator</a> with your game log instead of guessing.</p></div>
+    <div class="card"><h4>Settings</h4>
+      <p>Auto-jump <strong>off</strong>, raw input <strong>on</strong>, VSync off, music off, hostile sounds audible. FOV and sensitivity are personal — consistency beats copying a pro. StandardSettings re-applies your settings every world.</p></div>
+    <div class="card"><h4>Hotkeys</h4>
+      <p>Every hotbar slot reachable without looking. A common pattern: slots 1–5 on number keys, 6–9 on nearby keys / mouse side buttons, offhand F, perspective on a comfortable key, player list unbound. Fixed layout, never changes.</p></div>
+    <div class="card"><h4>External tools</h4>
+      <p><strong>Toolscreen</strong> — window resizing (Thin / Wide / EyeZoom), overlays, sensitivity multiplier. <strong>Ninjabrain Bot</strong> — stronghold triangulation + boat eye measuring. <strong>Practice map + MiniPracticeKit</strong> — drill splits. Set all three up before grinding.</p></div>
+  </div>
+  <div class="callout"><strong>Sensitivity trap:</strong> eye measuring needs a very low Minecraft sensitivity multiplied back up by Toolscreen Global (use the Toolscreen sensitivity calculator). After converting, never touch the Minecraft slider again — adjust Toolscreen Global only, and put the converted value in StandardSettings + Ninjabrain Bot.</div>
+  <div class="notes" data-notes="setup"></div>
+</section>
+
+<section id="splits" data-search="splits baselines times pace sub 30 sub 20 checkpoints inventory">
+  <h2>⏱️ Splits &amp; Baselines</h2>
+  <p class="lede">Cumulative in-game time at each checkpoint. Beginner baselines, not pro splits — a first completion in 30–90 minutes is normal.</p>
+  <table>
+    <tr><th>Checkpoint</th><th>First completions (sub-60)</th><th>Sub-30 pace</th><th>Sub-20 pace</th></tr>
+    <tr><td>Enter Nether</td><td>6:00</td><td>4:00</td><td>3:00</td></tr>
+    <tr><td>Enter bastion</td><td>9:00</td><td>6:30</td><td>5:00</td></tr>
+    <tr><td>Leave bastion</td><td>15:00</td><td>10:30</td><td>7:30</td></tr>
+    <tr><td>Blaze spawner</td><td>19:00</td><td>13:00</td><td>9:00</td></tr>
+    <tr><td>Blind / leave Nether</td><td>25:00</td><td>16:00</td><td>11:00</td></tr>
+    <tr><td>Enter stronghold</td><td>32:00</td><td>19:30</td><td>13:30</td></tr>
+    <tr><td>Enter End</td><td>36:00</td><td>21:30</td><td>15:00</td></tr>
+    <tr><td>Credits</td><td>45:00</td><td>25:00</td><td>18:00</td></tr>
+  </table>
+  <p>Judge a run by <strong>which column you're tracking</strong> and by segment times (leave-bastion minus enter-bastion), not just the final time. Shrink your worst segment first.</p>
+  <h3>Inventory checkpoints</h3>
+  <table>
+    <tr><th>Leaving…</th><th>Minimum</th><th>Comfortable</th></tr>
+    <tr><td>Overworld</td><td>Iron pick, bucket, flint &amp; steel, boat, food, 1 stack blocks, 4 beds</td><td>+ iron axe, 12–20 logs, 2 stacks bulk blocks, shield</td></tr>
+    <tr><td>Bastion</td><td>12 pearls, 10 obsidian, 24 string, gold armor piece</td><td>16+ pearls, 20 obsidian, 48 string, fire res, crying obsidian</td></tr>
+    <tr><td>Fortress</td><td>6 blaze rods</td><td>7 rods, fire res still active</td></tr>
+    <tr><td>Blind portal</td><td>12 eyes craftable, 4+ beds, food, blocks</td><td>14+ eyes, 6–8 beds, 2–4 spare pearls, bow + arrows</td></tr>
+    <tr><td>End portal</td><td>Eyes to fill, 4 beds, axe</td><td>6–8 beds, spare pearls, blocks</td></tr>
+  </table>
+  <div class="notes" data-notes="splits"></div>
+</section>
+
+<section id="overworld" data-search="overworld village desert temple shipwreck buried treasure ruined portal iron beds lava pool portal cast resetting">
+  <h2>🌳 Overworld Seeds</h2>
+  <p class="lede">Goal everywhere: iron pick + bucket + flint &amp; steel + food + beds + blocks, then enter. Ranked seeds are filtered (structure close, enter + food guaranteed); RSG is not.</p>
+
+  <h3>🏘️ Village</h3>
+  <p><strong>12–20 logs, iron pick, any axe, bucket, flint &amp; steel, bulk blocks (leaves / excess wood), boat, food, min 4 beds.</strong></p>
+  <ul>
+    <li>Blacksmith chest first (iron, obsidian, armor, food); golem = 4 iron in Ranked.</li>
+    <li>Steal beds from houses — every bed now is string you don't need later.</li>
+    <li>Hay bales → bread. Enter via nearby lava pool, or blacksmith obsidian + smithy lava.</li>
+  </ul>
+
+  <h3>🏜️ Desert temple</h3>
+  <ul><li>Break the pressure plate, loot 4 chests: iron, gold, diamonds, string.</li>
+  <li>3 diamonds = diamond pick, saves iron. Wood is scarce — grab logs. Beds come from string later, so keep it.</li></ul>
+
+  <h3>🚢 Shipwreck</h3>
+  <ul><li>Treasure + supply chests: iron, gold, food. Nuggets count (9 = 1 ingot).</li>
+  <li>Mine the hull for wood if trees are far. No beds — note the deficit for bastion string.</li>
+  <li>Enter via ocean ravine magma portal or shore lava pool.</li></ul>
+
+  <h3>💎 Buried treasure</h3>
+  <ul><li>Richest iron source: iron, gold, diamonds, TNT, cooked fish. Use the map as a beginner; mapless digging is advanced.</li></ul>
+
+  <h3>🟪 Ruined portal</h3>
+  <ul><li>Chest: flint &amp; steel / fire charge, gold gear, obsidian. Wear the gold armor piece.</li>
+  <li>Complete the portal with chest obsidian or bucket-cast the missing frame. Replace crying obsidian.</li>
+  <li><strong>No iron pick = crippled bastion</strong> (gold blocks need it). Find iron before entering if you can.</li></ul>
+
+  <h3>Portal casting</h3>
+  <ul>
+    <li>Use lava <strong>source</strong> blocks only — flowing lava makes cobble and wastes the cast.</li>
+    <li>10-obsidian frame, corners skipped. Drill the placement sequence until automatic.</li>
+    <li>Keep the water bucket: mistake recovery + MLG fall save. Magma ravine: door for air, sneak on magma, watch drowning.</li>
+  </ul>
+  <div class="callout"><strong>Reset discipline:</strong> beginners play villages / good shipwrecks / ruined portals and reset ocean, no-structure, and no-iron-no-lava spawns. Reset stricter only as your target time drops.</div>
+
+  <h3>Enter checklist</h3>
+  <ul class="check" data-check="overworld">
+    <li><input type="checkbox"><span>Iron pick (or diamond)</span></li>
+    <li><input type="checkbox"><span>Bucket with water</span></li>
+    <li><input type="checkbox"><span>Flint &amp; steel (or fire charge)</span></li>
+    <li><input type="checkbox"><span>Axe, boat, crafting table + sticks</span></li>
+    <li><input type="checkbox"><span>Food ~10+ bread-equivalent</span></li>
+    <li><input type="checkbox"><span>Beds 4+ (or deficit noted)</span></li>
+    <li><input type="checkbox"><span>Bulk blocks 1–2 stacks</span></li>
+    <li><input type="checkbox"><span>Gold armor piece worn (if found)</span></li>
+  </ul>
+  <div class="notes" data-notes="overworld"></div>
+</section>
+
+<section id="bastion" data-search="bastion piglin barter gold pearls obsidian string fire resistance housing bridge stables treasure e-ray">
+  <h2>🐷 Bastion</h2>
+  <p class="lede">Turn gold blocks into pearls, obsidian, string, and fire resistance — then leave. Loot the checklist, not the whole bastion.</p>
+  <table>
+    <tr><th>Item</th><th>Minimum</th><th>Comfortable</th><th>Why</th></tr>
+    <tr><td>Ender pearls</td><td>12</td><td>16+</td><td>12 for eyes, extras for travel</td></tr>
+    <tr><td>Obsidian</td><td>10</td><td>20</td><td>Blind portal + spare</td></tr>
+    <tr><td>String</td><td>24</td><td>48</td><td>12 string = 1 bed</td></tr>
+    <tr><td>Fire resistance</td><td>0</td><td>1 potion</td><td>Blaze fight safety</td></tr>
+    <tr><td>Crying obsidian</td><td>0</td><td>6+</td><td>Respawn anchors</td></tr>
+  </table>
+  <p><strong>Bed math:</strong> 4 string → 1 wool, 3 wool → 1 bed, so <strong>12 string = 1 bed</strong>. Village 4 beds + 48 string = 8 beds total.</p>
+  <p><strong>Gold math:</strong> 1 gold block = 9 barters; ~8 blocks ≈ 72 barters. In Ranked, barter RNG is standardized — obsidian and pearl trades are guaranteed within the first 72 barters, so keep trading through a dry streak. In RSG pearls are ~2.2% per barter; extra gold is insurance.</p>
+  <h3>Beginner rules</h3>
+  <ul>
+    <li><strong>Wear gold before touching anything.</strong> Even in gold, opening chests / mining gold in view / hitting a piglin aggros nearby piglins — block line of sight or dig in.</li>
+    <li>Barter in a pit so piglins can't wander and drops can't fall in lava.</li>
+    <li>Eat before routing. Bastion deaths are fall + piglin at low HP.</li>
+    <li>Checklist met = <strong>leave</strong>. Perfect inventory at 12:00 loses to good inventory at 9:00.</li>
+    <li>Find structures with <strong>e-ray / pie-ray</strong> (F3 entity count + Shift+F3 profiler): rough direction, travel 50–100 blocks, re-check. Note your portal coords.</li>
+    <li>1.16.1 has no piglin brutes — one less thing to fear.</li>
+  </ul>
+  <h3>Types, in learning order</h3>
+  <div class="grid">
+    <div class="card"><h4>Bridge</h4><p>Beginner-friendly. Gold at the far end, chests along the sides, trade dug under the bridge end.</p></div>
+    <div class="card"><h4>Housing</h4><p>Most common. Top-down route, triple chest on a rampart, safest trading in a unit.</p></div>
+    <div class="card"><h4>Stables</h4><p>Multiple levels, gaps in floors. Hardest to route cleanly — drill it specifically.</p></div>
+    <div class="card"><h4>Treasure</h4><p>Richest loot, central lava + magma cube spawner. Loot chests for diamond gear, obsidian, arrows.</p></div>
+  </div>
+  <div class="notes" data-notes="bastion"></div>
+</section>
+
+<section id="fortress" data-search="fortress blaze rods spawner blind travel coordinates ninjabrain eye measuring boat">
+  <h2>🔥 Fortress &amp; Blind</h2>
+  <h3>Fortress</h3>
+  <ul>
+    <li><strong>6 rods minimum, 7 comfortable</strong> (1 rod = 2 powder = 2 eyes; 6 rods = exactly 12 eyes, zero margin).</li>
+    <li>Block off the spawner room; fight from a 2-high doorway so blazes can't fly off.</li>
+    <li>Drink fire resistance <em>before</em> the spawner. Avoid wither skeletons; shield up for archers.</li>
+    <li>Leave at 7 rods. The 8th "just in case" rod is how blinds slip by minutes.</li>
+  </ul>
+  <h3>Blind travel</h3>
+  <ul>
+    <li>Strongholds ring the origin: first ring ≈ <strong>1,280–2,816 overworld blocks</strong> → blind at ≈ <strong>160–350 nether blocks</strong> from origin (÷8), direction from your bastion/fortress coords.</li>
+    <li>Pre-craft before the portal: eyes, beds/anchors, bow + arrows, food, 64+ blocks, boat — the exit may be ocean or cliff.</li>
+  </ul>
+  <h3>Eye measuring (Ninjabrain Bot)</h3>
+  <ol>
+    <li>Boat reset (enter/exit boat without A/D) or stand still 1+ second. 30 FOV + EyeZoom.</li>
+    <li>Throw eye, pause-buffer, align crosshair to the left edge of the eye's middle pixel.</li>
+    <li>F3+C sends the measurement; apply the arrow-key adjustment Ninjabrain indicates.</li>
+    <li>Second throw 50–100+ blocks away. <strong>&gt;90–95% certainty → go; low → measure again.</strong> Eyes break 20% of throws — budget spares.</li>
+    <li>Dig a staircase at the coords (F3 "Block:" line, not "XYZ:"). Portal room is usually low Y; listen for silverfish.</li>
+  </ol>
+  <div class="callout red"><strong>Common leaks:</strong> two throws from the same spot, digging on low certainty, forgetting the boat reset after steering. Each costs more than any split above.</div>
+  <div class="notes" data-notes="fortress"></div>
+</section>
+
+<section id="stronghold" data-search="stronghold portal room end dragon one cycle beds anchors crystals">
+  <h2>👁️ Stronghold &amp; End Fight</h2>
+  <ul>
+    <li>Mark visited corridors; check staircases both ways; don't dig through walls unless you hear silverfish.</li>
+    <li>Eyes needed = 12 minus pre-filled frames (10% each). Count before panicking.</li>
+    <li>Block the silverfish spawner, eat to full, then jump in.</li>
+  </ul>
+  <h3>End inventory check</h3>
+  <ul class="check" data-check="end">
+    <li><input type="checkbox"><span>Beds 4 minimum, 6–8 comfortable (or anchors + glowstone)</span></li>
+    <li><input type="checkbox"><span>Axe</span></li>
+    <li><input type="checkbox"><span>Blocks 1 stack</span></li>
+    <li><input type="checkbox"><span>Spare pearls 2–4</span></li>
+    <li><input type="checkbox"><span>Food + full HP</span></li>
+    <li><input type="checkbox"><span>Bow + arrows if available</span></li>
+  </ul>
+  <h3>One-cycle basics</h3>
+  <ul>
+    <li>Dragon = 200 HP. When she perches on the fountain, place a bed at her head, shield behind a block, click as her head dips. Repeat per bed.</li>
+    <li>4 beds with good timing; 6–8 gives misses. Placement height errors halve damage — drill the exact setup in practice.</li>
+    <li>One-cycle ignores most crystals; a bow/axe fallback must destroy crystals first.</li>
+    <li>Don't stand in breath clouds; keep pearls/water ready for charge knockback; don't look at endermen.</li>
+    <li>Failed one-cycle ≠ reset (especially Ranked): crystals, next perch, bed again.</li>
+    <li>Zero-cycle is a later optimization. Consistent one-cycles first.</li>
+  </ul>
+  <div class="notes" data-notes="stronghold"></div>
+</section>
+
+<section id="practice" data-search="practice drills training improvement milestones reset">
+  <h2>🎯 Practice Plan</h2>
+  <p class="lede">Drill splits separately until automatic, then add speed. Weakest split first, 15–20 minutes each.</p>
+  <ol>
+    <li><strong>Overworld enters</strong> — village route + portal cast until sub-4:00 enters feel boring.</li>
+    <li><strong>Bastion routes</strong> — one type at a time in the practice map: checklist inventory, zero deaths, then speed.</li>
+    <li><strong>Fortress</strong> — 7 rods without dropping below half HP, with and without fire res.</li>
+    <li><strong>Eye measuring</strong> — verify with <code>/locate stronghold</code> in practice; 95%+ in two throws.</li>
+    <li><strong>One-cycle</strong> — kill in 6 beds, then 4 consistently.</li>
+    <li><strong>Full runs</strong> — Ranked for pressure, RSG for pace. Log every completion below.</li>
+  </ol>
+  <p>Session shape: 10 min drills → 30–45 min runs → log splits + one lesson. Tilted? Switch to completions or drills. Progression: consistent completions → sub-30 → sub-20 → stricter resets + advanced strats.</p>
+  <h3>Milestones</h3>
+  <ul class="check" data-check="milestones">
+    <li><input type="checkbox"><span>First completion (any time)</span></li>
+    <li><input type="checkbox"><span>Sub-45</span></li>
+    <li><input type="checkbox"><span>Sub-30</span></li>
+    <li><input type="checkbox"><span>Enter Nether sub-3:00</span></li>
+    <li><input type="checkbox"><span>Leave bastion sub-8:00</span></li>
+    <li><input type="checkbox"><span>Eye measure 95%+ first try</span></li>
+    <li><input type="checkbox"><span>One-cycle dragon kill</span></li>
+    <li><input type="checkbox"><span>Sub-20</span></li>
+  </ul>
+  <div class="notes" data-notes="practice"></div>
+</section>
+
+<section id="log" data-search="progress log splits personal best pb record runs">
+  <h2>📓 My Progress Log</h2>
+  <p class="lede">Saved in your browser only. Log every completion: splits + worst segment + one lesson.</p>
+  <form class="logform" id="logForm">
+    <input type="text" name="date" placeholder="Date" required>
+    <input type="text" name="mode" placeholder="Mode (RSG/Ranked)">
+    <input type="text" name="enter" placeholder="Enter">
+    <input type="text" name="bastion" placeholder="Bastion out">
+    <input type="text" name="blind" placeholder="Blind">
+    <input type="text" name="end" placeholder="End">
+    <input type="text" name="credits" placeholder="Credits">
+    <input type="text" name="lesson" placeholder="Worst segment / lesson">
+    <button type="submit">Add run</button>
+  </form>
+  <div style="overflow-x:auto"><table id="logTable">
+    <tr><th>Date</th><th>Mode</th><th>Enter</th><th>Bastion out</th><th>Blind</th><th>End</th><th>Credits</th><th>Lesson</th><th></th></tr>
+  </table></div>
+  <div class="notes" data-notes="log"></div>
+</section>
+
+<section id="links" data-search="links resources guide metafy discord tools downloads">
+  <h2>🔗 Links</h2>
+  <ul>
+    <li><a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-1-setup-and-introduction-to-minecr-27gkaYtpx61">Ultimate Minecraft Speedrun Guide (Metafy)</a> — full chapters + route videos</li>
+    <li><a href="https://wiki.mcsrranked.com/gameplay/seed">MCSR Ranked wiki — filtered seeds</a></li>
+    <li><a href="https://mcsr.miraheze.org/wiki/1.16_rsg">MCSR wiki — 1.16 RSG route</a></li>
+    <li><a href="https://mods.tildejustin.dev/">Legal mods list</a></li>
+    <li><a href="https://github.com/Ninjabrain1/Ninjabrain-Bot/releases">Ninjabrain Bot</a></li>
+    <li><a href="https://prismlauncher.org/">Prism Launcher</a></li>
+    <li><a href="http://maskers.xyz/sq-settings">SeedQueue settings calculator</a></li>
+    <li><a href="https://www.speedrun.com/mc?rules=game">speedrun.com rules</a></li>
+  </ul>
+  <p class="lede">Unofficial fan reference. Not affiliated with Mojang, Microsoft, MCSR Ranked, or the guide authors.</p>
+  <div class="notes" data-notes="links"></div>
+</section>
+</main>
+</div>
+
+<footer>
+  Notes, checklists, milestones, and your progress log are stored only in this browser (localStorage) — export them before clearing site data or switching devices.
+</footer>
+
+<script>
+const KEY='mcsr-bible-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"notes":{},"checks":{},"log":[]}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+// Per-section notes
+document.querySelectorAll('[data-notes]').forEach(box=>{
+  const id=box.dataset.notes;
+  box.innerHTML=`<label>📝 My notes</label>
+    <textarea placeholder="Your notes for this section — saved automatically in your browser…"></textarea>
+    <div class="saved"></div>`;
+  const ta=box.querySelector('textarea'), msg=box.querySelector('.saved');
+  ta.value=state.notes[id]||'';
+  let t;
+  ta.addEventListener('input',()=>{
+    state.notes[id]=ta.value; save();
+    msg.textContent='Saving…'; clearTimeout(t);
+    t=setTimeout(()=>msg.textContent='Saved ✓ '+new Date().toLocaleTimeString(),400);
+  });
+});
+
+// Persistent checklists
+document.querySelectorAll('[data-check]').forEach(list=>{
+  const id=list.dataset.check;
+  state.checks[id]=state.checks[id]||[];
+  list.querySelectorAll('input[type=checkbox]').forEach((cb,i)=>{
+    cb.checked=!!state.checks[id][i];
+    cb.addEventListener('change',()=>{state.checks[id][i]=cb.checked;save();});
+  });
+});
+
+// Progress log
+const table=document.getElementById('logTable');
+function renderLog(){
+  table.querySelectorAll('tr.row').forEach(r=>r.remove());
+  state.log.forEach((r,i)=>{
+    const tr=document.createElement('tr'); tr.className='row';
+    [r.date,r.mode,r.enter,r.bastion,r.blind,r.end,r.credits,r.lesson].forEach(v=>{
+      const td=document.createElement('td'); td.textContent=v||''; tr.appendChild(td);
+    });
+    const td=document.createElement('td');
+    const b=document.createElement('button'); b.textContent='✕'; b.className='ghost'; b.type='button';
+    b.onclick=()=>{state.log.splice(i,1);save();renderLog();};
+    td.appendChild(b); tr.appendChild(td); table.appendChild(tr);
+  });
+}
+document.getElementById('logForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target).entries());
+  state.log.unshift(d); save(); renderLog(); e.target.reset();
+});
+renderLog();
+
+// Search filter
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{
+  const term=q.value.trim().toLowerCase();
+  document.querySelectorAll('main section').forEach(s=>{
+    const hay=(s.textContent+' '+(s.dataset.search||'')).toLowerCase();
+    s.classList.toggle('hidden',!!term&&!hay.includes(term));
+  });
+});
+
+// Export / import personal data
+document.getElementById('exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='mcsr-bible-my-notes.json'; a.click();
+  URL.revokeObjectURL(a.href);
+};
+const file=document.getElementById('importFile');
+document.getElementById('importBtn').onclick=()=>file.click();
+file.addEventListener('change',()=>{
+  const f=file.files[0]; if(!f)return;
+  f.text().then(txt=>{
+    try{ state=JSON.parse(txt); save(); location.reload(); }
+    catch(e){ alert('That file does not look like an MCSR Bible export.'); }
+  });
+});
+</script>
+</body>
+</html>
