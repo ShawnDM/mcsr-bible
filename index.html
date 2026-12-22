@@ -37,7 +37,7 @@ nav a{display:block;color:var(--muted);text-decoration:none;padding:9px 12px;bor
 nav a:hover{background:var(--panel2);color:var(--grass2)}
 main{min-width:0}
 .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:64px 40px 40px;margin-bottom:22px;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
-.hero::before{content:"";position:absolute;inset:0;background:url(assets/hero.webp) center/cover;filter:saturate(1.05)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/panorama.png) center/cover;filter:saturate(1.05)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(5,10,6,.88) 88%)}
 .hero>*{position:relative;z-index:1}
 .items{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.items img{width:52px;height:52px;image-rendering:pixelated;background:rgba(0,0,0,.45);border:1px solid #ffffff33;border-radius:14px;padding:6px;backdrop-filter:blur(6px)}td img.ic{width:34px;height:34px;image-rendering:pixelated;vertical-align:middle;margin-right:8px}
@@ -132,46 +132,59 @@ img{max-width:100%}
   .items img{width:38px;height:38px}
 }
 </style>
+<link rel="stylesheet" href="assets/field-guide.css">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<meta name="theme-color" content="#171c19">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to reference</a>
 <header>
   <div class="bar">
     <div>
-      <div class="logo">⛏️ MCSR <span>BIBLE</span></div>
+      <a class="logo" href="#main"><img src="assets/items/ender_eye.png" width="32" height="32" alt=""> MCSR <span>BIBLE</span></a>
       <div class="tag">Minecraft 1.16.1 RSG + Ranked · beginner reference</div>
     </div>
     <div class="search">
-      <input type="search" id="q" placeholder="Search the bible… (try: beds, blind, village)" aria-label="Search">
+      <input type="search" id="q" placeholder="Search… e.g. boat eye, bed timing" aria-label="Search reference passages" aria-controls="searchResults" autocomplete="off" maxlength="160">
+      <button id="clearSearch" class="ghost" type="button" hidden>Clear search</button>
       <button class="ghost" id="exportBtn" type="button">Export my notes</button>
       <button class="ghost" id="importBtn" type="button">Import</button>
       <input type="file" id="importFile" accept="application/json" class="hidden">
     </div>
+  </div>
+  <div id="searchResults" class="search-results" hidden>
+    <p id="searchStatus" role="status" aria-live="polite"></p>
+    <ol id="searchMatches" aria-label="Matching reference passages"></ol>
+    <p class="source">Matches all your words, in any order. Enter jumps to the first result; Escape clears. Your private notes and run log are not searched.</p>
   </div>
 </header>
 
 <div class="layout">
 <nav aria-label="Sections">
   <h3>SECTIONS</h3>
-  <a href="#start">🏁 Start Here</a>
-  <a href="#setup">🛠️ Setup</a>
-  <a href="#splits">⏱️ Splits &amp; Baselines</a>
-  <a href="#overworld">🌳 Overworld Seeds</a>
+  <a href="#start">Start here</a>
+  <a href="#setup">Setup</a>
+  <a href="#debug">Debug field kit</a>
+  <a href="#splits">Splits &amp; baselines</a>
+  <a href="#overworld">Overworld seeds</a>
   <a class="sub" href="#seed-village">Village</a><a class="sub" href="#seed-temple">Desert temple</a><a class="sub" href="#seed-shipwreck">Shipwreck</a><a class="sub" href="#seed-treasure">Buried treasure</a><a class="sub" href="#seed-ruined">Ruined portal</a><a class="sub" href="#f3-overworld">F3 reads</a>
-  <a href="#bastion">🐷 Bastion</a>
+  <a href="#bastion">Bastion routes</a>
   <a class="sub" href="#nether-entry">Nether entry / F3</a><a class="sub" href="#bastion-types">Bastion types</a><a class="sub" href="#bartering">Bartering</a>
-  <a href="#fortress">🔥 Fortress &amp; Blind</a>
+  <a href="#fortress">Fortress &amp; blind</a>
   <a class="sub" href="#blind-math">Blind math</a><a class="sub" href="#measuring">Eye measuring</a>
-  <a href="#stronghold">👁️ Stronghold &amp; End</a>
+  <a href="#stronghold">Stronghold &amp; End</a>
   <a class="sub" href="#stronghold-nav">Stronghold nav</a><a class="sub" href="#one-cycle">One-cycle</a>
-  <a href="#practice">🎯 Practice Plan</a>
-  <a href="#log">📓 My Progress Log</a>
-  <a href="#links">🔗 Links</a>
+  <a href="#practice">Practice plan</a>
+  <a href="#log">My progress log</a>
+  <a href="#links">Sources &amp; tools</a>
 </nav>
 
-<main>
+<main id="main" aria-label="Speedrun field guide">
 <div class="hero">
-  <h1>Beat Minecraft, fast.</h1>
-  <p>The whole 1.16 speedrun on one page, in detail: what to grab, when to leave, and what time to aim for at every checkpoint — written for complete beginners. Your notes and checklists save in your own browser.</p>
+  <p class="eyebrow">FIELD REFERENCE / JAVA 1.16.1</p>
+  <h1>Know your next move.</h1>
+  <p>Read the seed. Pick a route. Leave with what matters. A quick companion to Couriway’s Ultimate Minecraft Speedrun Guide, with the details you need between splits.</p>
+  <div class="jump"><a href="#village-biomes">Village variants</a><a href="#debug">F3 field kit</a><a href="#bastion-types">Bastion routes</a></div>
   <div class="route">
     <span>Overworld loot</span><span>→ Nether</span><span>→ Bastion</span><span>→ Fortress</span>
     <span>→ Blind</span><span>→ Stronghold</span><span>→ End</span><span>→ 🛏️💥 Dragon</span>
@@ -182,10 +195,10 @@ img{max-width:100%}
 </div>
 
 <section id="start" data-search="start beginner route overview iron">
-  <h2>🏁 Start Here</h2>
+  <h2>Start here</h2>
   <p class="lede">Every run is the same skeleton. Learn the skeleton first; speed comes from repeating it.</p>
   <ol>
-    <li><strong>Overworld:</strong> get at least <strong>7 iron</strong> — bucket (3) + iron pickaxe (3) + flint &amp; steel (1) — plus food, beds, blocks, boat.</li>
+    <li><strong>Overworld:</strong> aim for the <strong>7-iron kit</strong> (less if you find a bucket or pick) — bucket (3) + iron pickaxe (3) + flint &amp; steel (1) — plus food, beds, blocks, boat.</li>
     <li><strong>Enter the Nether</strong> by casting a portal at a lava pool (10 obsidian, corners skipped) or completing a ruined portal.</li>
     <li><strong>Bastion:</strong> mine gold blocks, barter with piglins for pearls, obsidian, string, fire resistance.</li>
     <li><strong>Fortress:</strong> kill blazes for <strong>6 rods minimum, 7 comfortable</strong>.</li>
@@ -198,8 +211,9 @@ img{max-width:100%}
 </section>
 
 <section id="setup" data-search="setup prism mods toolscreen ninjabrain seedqueue settings hotkeys sensitivity fov">
-  <h2>🛠️ Setup</h2>
+  <h2>Setup</h2>
   <p class="lede">One-time setup. Do it once, properly, then never touch it mid-grind.</p>
+  <h3>Before your first run</h3>
   <div class="grid">
     <div class="card"><h4>Version &amp; launcher</h4>
       <p>Minecraft <strong>Java 1.16.1</strong>, Easy, cheats off — 1.16.1 because piglin bartering gives pearls + obsidian. Use <strong>Prism Launcher</strong> with a dedicated instance; separate instances for RSG and Ranked.</p></div>
@@ -218,8 +232,29 @@ img{max-width:100%}
   <div class="notes" data-notes="setup"></div>
 </section>
 
+<section id="debug" data-search="debug hotkeys f3 pie eray e-ray chunk clipboard coordinates furnace bell spawner treasure">
+  <h2>Debug field kit</h2>
+  <p class="lede">Press → read → act. These are Java 1.16.1 controls, not modern-version shortcuts.</p>
+  <table><thead><tr><th>Control</th><th>Look for</th><th>What to do with the read</th></tr></thead><tbody>
+    <tr><td><kbd>F3</kbd></td><td><code>XYZ</code>, <code>Facing</code>, <code>Biome</code>, <code>E:</code></td><td>Record portal coordinates; choose a travel direction. East = +X, south = +Z. Biome informs wood/food and terrain, not a guaranteed structure.</td></tr>
+    <tr><td><kbd>F3</kbd> + <kbd>G</kbd></td><td>Chunk borders; local X/Z on the <code>Chunk</code> line</td><td>Once the treasure chunk is located, dig at local X=9, Z=9. Borders alone do not find the chest. Local coordinates remain 0–15 even at negative world coordinates.</td></tr>
+    <tr><td><kbd>Shift</kbd> + <kbd>F3</kbd></td><td>Profiler pie; numbered labels</td><td>Follow labels, not a memorized digit sequence. Number keys select a branch; <kbd>0</kbd> goes up. Use the two different paths below.</td></tr>
+    <tr><td><kbd>F3</kbd> + <kbd>C</kbd> (tap)</td><td>Position and rotation copied to clipboard</td><td>Used by Ninjabrain Bot for configured eye measurements. Copy only after aligning the eye; follow the bot’s setup guide. <strong>Do not hold:</strong> holding this combination deliberately crashes the game.</td></tr>
+    <tr><td><kbd>F3</kbd> + <kbd>B</kbd></td><td>Entity hitboxes</td><td>Useful for seeing an eye of ender’s hitbox when measuring. It does not reveal buried chests or structures through terrain.</td></tr>
+    <tr><td><kbd>F3</kbd> + <kbd>A</kbd></td><td>Chunks reload</td><td>Rendering recovery, not a structure detector. Do not repeatedly reload while trying to interpret a stable pie read.</td></tr>
+    <tr><td><kbd>F3</kbd> + <kbd>H</kbd> / <kbd>Q</kbd></td><td>Advanced tooltips / debug shortcut help</td><td>H helps inspect exact tool durability in inventory; Q lists available debug combinations. Neither locates a structure.</td></tr>
+  </tbody></table>
+  <div class="grid">
+    <article class="card"><h3>01 / Village or fortress</h3><p><code>root → tick → level → entities → blockEntities</code></p><p><strong>Bell:</strong> village. <strong>Furnace:</strong> likely weaponsmith in plains/desert, not a universal rule. <strong>Mob spawner:</strong> possible fortress in the Nether.</p><p>Treasure bastions also have a magma-cube spawner. Compare with E-ray and terrain before committing; a spawner read alone is not proof of a fortress.</p></article>
+    <article class="card"><h3>02 / Mapless treasure</h3><p><code>root → gameRenderer → level → entities</code></p><p>Watch the <strong>right-hand percentage for blockEntities</strong> as the chest enters the rendered view. The guide suggests roughly 0.7–0.9% at 50% entity distance as a starting point, <strong>not a universal threshold</strong>.</p><p>Calibrate on a known chest, narrow the view with a configured thin macro, locate the chunk, then use 9,9. Other block entities can produce false reads.</p></article>
+    <article class="card"><h3>03 / E-ray for bastions</h3><p>With F3 open, pan slowly at a narrow FOV and compare the first number in <code>E: visible/loaded</code>.</p><p>A sustained cluster can indicate bastion piglins. Natural mobs also spike; no single count guarantees a bastion. Move to a safe vantage, repeat, and confirm by sight.</p><p>Restore travel FOV afterward. The guide’s general 500% entity-distance setting is different from the 50% mapless-treasure setup.</p></article>
+  </div>
+  <p class="source">Source: <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-2-resetting-and-overworlds-Z9zsnJFXBoS">Chapter 2: pie chart &amp; treasure</a> · <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-3-the-nether-part-1-WmN8KSvRDDz">Chapter 3: E-ray &amp; fortress detection</a>. On laptops you may also need Fn; OS shortcuts can intercept function keys.</p>
+  <div class="notes" data-notes="debug"></div>
+</section>
+
 <section id="splits" data-search="splits baselines times pace sub 30 sub 20 checkpoints inventory">
-  <h2>⏱️ Splits &amp; Baselines</h2>
+  <h2>Splits &amp; baselines</h2>
   <p class="lede">Cumulative in-game time at each checkpoint. Beginner baselines, not pro splits — a first completion in 30–90 minutes is normal.</p>
   <table>
     <tr><th>Checkpoint</th><th>First completions (sub-60)</th><th>Sub-30 pace</th><th>Sub-20 pace</th></tr>
@@ -246,9 +281,9 @@ img{max-width:100%}
 </section>
 
 <section id="overworld" data-search="overworld village desert temple shipwreck buried treasure ruined portal iron beds lava pool portal cast resetting f3 chunk biome facing">
-  <h2>🌳 Overworld Seeds</h2>
-  <p class="lede">Every overworld is the same job with a different loot source: <strong>iron pick (or diamond) + bucket + flint &amp; steel + food + beds/bed deficit + blocks + boat, then enter.</strong> Iron math never changes: pick 3 + bucket 3 + flint &amp; steel 1 = <strong>7 iron</strong>. Axe (+3) and shield (+1) are comfort, not requirements.</p>
-  <div class="jump"><a href="#f3-overworld">F3 spawn read</a><a href="#seed-village">🏘️ Village</a><a href="#seed-temple">🏜️ Desert temple</a><a href="#seed-shipwreck">🚢 Shipwreck</a><a href="#seed-treasure">💎 Buried treasure</a><a href="#seed-ruined">🟪 Ruined portal</a><a href="#portal-casting">Portal casting</a></div>
+  <h2>Overworld seeds</h2>
+  <p class="lede">Every overworld is the same job with a different loot source: <strong>iron pick (or diamond) + bucket + flint &amp; steel + food + beds/bed deficit + blocks + boat, then enter.</strong> Default crafted-kit budget: pick 3 + bucket 3 + flint &amp; steel 1 = <strong>7 iron</strong>. Axe (+3) and shield (+1) are comfort, not requirements.</p>
+  <div class="jump"><a href="#village-biomes">Village variants</a><a href="#debug">Debug field kit</a><a href="#f3-overworld">F3 spawn read</a><a href="#seed-village">Village</a><a href="#seed-temple">Desert temple</a><a href="#seed-shipwreck">Shipwreck</a><a href="#seed-treasure">Buried treasure</a><a href="#seed-ruined">Ruined portal</a><a href="#portal-casting">Portal casting</a></div>
 
   <h3 id="f3-overworld">First 5 seconds: the spawn read</h3>
   <p>Don't sprint blindly. One look around + one F3 glance answers most routing questions:</p>
@@ -264,7 +299,19 @@ img{max-width:100%}
   </table>
   <div class="callout"><strong>Ranked vs RSG:</strong> Ranked guarantees the structure, ≥7 iron (or 4 iron + 3 diamonds), food, and an enter (lava pools / obsidian / magma ravines) for village, temple, shipwreck, and treasure. Ruined portal is the exception — iron pick is <em>not</em> guaranteed. In RSG none of this is promised: same checklist, but you may have to hunt, substitute, or reset. Seed types unlock by Elo: village/temple/shipwreck first, ruined portal at 600+, buried treasure at 1200+.</div>
 
-  <h3 id="seed-village">🏘️ Village</h3>
+  <h3 id="village-biomes">Village variants: read the biome before the route</h3>
+  <p>“Acacia” means savanna; “spruce” means taiga. The guide recommends plains, savanna, and desert for learning RSG. Snowy/taiga are situational—not automatic resets in Ranked.</p>
+  <div class="biome-grid">
+    <article class="card biome biome-plains"><h4>Plains</h4><p><strong>Read:</strong> oak houses, hay piles, weaponsmith with lava and furnaces.</p><p><strong>Route:</strong> chest if present → golem for missing iron → beds + hay on the exit line → river gravel/water → lava. Nearby oak supplies logs; use a hoe for hay.</p><p><strong>Short iron?</strong> A fisherman’s chest may contain a bucket; otherwise use the cod-trade fallback below. Do not assume a blacksmith exists in RSG.</p></article>
+    <article class="card biome biome-savanna"><h4>Savanna / acacia</h4><p><strong>Read:</strong> orange wood, scattered houses, hay, often uneven terrain.</p><p><strong>Route:</strong> same core loop as plains; take beds and check chests in houses already on your path. Ordinary savanna house chests can contain a bucket—this can save three iron.</p><p><strong>Avoid:</strong> climbing every terrace for a bucket roll. Count chest iron first, then choose the shortest hay/bed loop toward water and an enter.</p></article>
+    <article class="card biome biome-desert"><h4>Desert</h4><p><strong>Read:</strong> sandstone buildings, hay, little or no nearby wood.</p><p><strong>Before the village:</strong> make a wooden pick, mine six cobblestone for stone axe/hoe/shovel, and gather 12–20 logs at the treeline. Sandstone is not cobblestone.</p><p><strong>Inside:</strong> chest → golem → beds/hay. Dead bushes supply sticks, not planks for boats or beds. Check a rare toolsmith if it is on your line.</p></article>
+    <article class="card biome biome-taiga"><h4>Taiga / spruce</h4><p><strong>Read:</strong> spruce roofs, campfires, no broad exposed hay piles.</p><p><strong>Route:</strong> prioritize useful smith chests; house chests can provide logs and bread. Check hay under campfires; cook potatoes on campfires if needed. Secure food before you leave.</p><p><strong>Decision:</strong> in RSG, the guide recommends skipping while learning. In Ranked, inventory the supplied resources rather than expecting a plains-style hay loop.</p></article>
+    <article class="card biome biome-snowy"><h4>Snowy</h4><p><strong>Read:</strong> snow/ice houses; no hay-bale food route.</p><p><strong>Route:</strong> useful smith chest → golem if needed → beds along the exit → chest food or cooked animals. Locate wood and food early; snow is not a supply of crafting planks.</p><p><strong>Decision:</strong> a slower learning seed in RSG; play the resources in Ranked. Do not mistake every furnace or blast furnace for the same loot table.</p></article>
+  </div>
+  <details class="deep"><summary>RSG fallback: no blacksmith / not enough iron</summary><p>A vanilla golem drops 3–5 iron, not enough to promise the seven-iron kit. The guide’s village fallback is <strong>cod trading</strong>: use a composter to obtain a farmer buying wheat, sell 60 wheat for 3 emeralds, then use a barrel to obtain a fisherman selling a bucket of cod for 3 emeralds. Empty the fish to get your water bucket; save golem iron for the pick and ignition. Trade availability varies—check offers before committing. This requires spare hay, wood, eligible villagers, and work time.</p><p>Recalculate with found tools/buckets: seven iron is a default shopping list, not a law. Six iron can work with a practiced woodlight; a found pick or bucket reduces the budget. Do not learn an improvised ignition during a race.</p></details>
+  <p class="source">Guide basis: <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-2-resetting-and-overworlds-Z9zsnJFXBoS">Chapter 2: village variants, cod trading &amp; overworlds</a>. Supplementary taiga/snowy details: <a href="https://mcsr.miraheze.org/wiki/Village_routing">MCSR Wiki village routing</a>.</p>
+
+  <h3 id="seed-village"><img class="ic" src="assets/textures/oak_log.png" alt="">Village — shared loot order</h3>
   <p><strong>Target inventory:</strong> 12–20 logs, iron pick, any axe, bucket, flint &amp; steel, bulk blocks (leaves / excess wood), boat, food, min 4 beds.</p>
   <table class="priority"><tr><th>Priority</th><th>Grab</th><th>Why / notes</th></tr>
     <tr><td>1</td><td>Blacksmith chest</td><td>Iron, obsidian, armor, food, sometimes diamonds. Usually a weaponsmith (grindstone outside); desert/taiga may be toolsmith (smithing table), snowy may be armorer (blast furnace). Run straight there — it's the run's iron budget.</td></tr>
@@ -291,7 +338,17 @@ img{max-width:100%}
     <li>Entering with 2 beds because “string will cover it” — that's 24 extra string of barters later.</li></ul>
   </details>
 
-  <h3 id="seed-temple">🏜️ Desert temple</h3>
+  <h3>Other seed types: terrain changes the opening</h3>
+  <table><tr><th>Seed / variant</th><th>Adjustment before looting</th><th>Enter decision</th></tr>
+    <tr><td>Temple in open desert</td><td>Get wood and stone at the biome edge first. Dead bushes only solve sticks. Note river gravel and animals before going underground.</td><td>Surface lava is visible in open desert; carry water and a real ignition source. Looting safely by hand is the beginner alternative to the guide’s practiced TNT method.</td></tr>
+    <tr><td>Beached / upright wreck</td><td>Use exposed hull wood. Read which half exists: stern treasure chest for iron; bow supply chest for food. Partial wrecks may not contain both.</td><td>Visible shore lava is simpler; otherwise prepare doors and an underwater ravine route.</td></tr>
+    <tr><td>Submerged / sideways wreck</td><td>Make doors before prolonged diving; read the rotated hull rather than digging in an “upright chest position.” Loot iron, then food, surface as needed.</td><td>Warm/lukewarm ocean visibility differs from cold kelp-heavy water. Secure enough wood, food, and air tools before searching a magma ravine.</td></tr>
+    <tr><td>Treasure on beach / under water</td><td>Locate the correct chunk first, then local 9,9. On a bare beach get logs before digging; underwater, place an air pocket and guard against falling sand/gravel.</td><td>Count the limited fish supply and bed deficit; choose nearby shore lava or a practiced ravine cast, not an aimless ocean loop.</td></tr>
+    <tr><td>Ruined portal: exposed / buried</td><td>Expose the chest and read only the required frame, excluding corners. Crying obsidian cannot be used in an active frame. Count usable chest obsidian before placing.</td><td>Enough obsidian → repair; short → bucket cast if you have iron and sources. Without an iron pick, enter only with a rampart-chest plan for bastion iron. No suitable resources in RSG means find another opening.</td></tr>
+  </table>
+  <p class="source">Opening principles and video demonstrations: <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-2-resetting-and-overworlds-Z9zsnJFXBoS">Guide Chapter 2</a>. Ranked filtering is separate from vanilla RSG generation; check the <a href="https://wiki.mcsrranked.com/gameplay/seed">current seed rules</a> rather than assuming a guarantee in every mode.</p>
+
+  <h3 id="seed-temple"><img class="ic" src="assets/textures/sand.png" alt="">Desert temple</h3>
   <p><strong>Character:</strong> rich chests, no beds, scarce wood, rotten flesh for food. The bed deficit is the whole story — string and sheep matter here.</p>
   <table class="priority"><tr><th>Priority</th><th>Grab</th><th>Why / notes</th></tr>
     <tr><td>1</td><td>4 trap-room chests</td><td>Iron, gold, diamonds, string, bones, enchanted books, rotten flesh. ≥7 iron or 4+3 diamonds guaranteed in Ranked.</td></tr>
@@ -303,7 +360,7 @@ img{max-width:100%}
   <details class="deep"><summary>Temple route, step by step</summary>
     <ol class="steps">
       <li><strong>Approach:</strong> note the river direction (guaranteed within 6 chunks) — that's water, gravel/flint, and possibly animals. Note lava pools on the way (3 guaranteed near).</li>
-      <li><strong>Entry:</strong> dig down through the center or the side wall into the trap room. <span class="warn">Never drop onto the pressure plate</span> — break it first thing when you land.</li>
+      <li><strong>Entry:</strong> descend down the side of the chamber, away from the center pressure plate. <span class="warn">Never dig/drop through the center onto the plate.</span> Disarm it before moving across the floor. The guide’s TNT chest-looting method is faster but should be learned in practice, not improvised.</li>
       <li><strong>Loot all 4 chests</strong> fast; take iron/diamonds/gold/string/food, leave bones/books/sand unless you have a plan.</li>
       <li><strong>Count:</strong> diamonds ≥3 → diamond pick. Iron ≥7 → standard kit. Gold ingots are barter head-start — keep them.</li>
       <li><strong>Exit:</strong> pillar/dig out the way you came; don't tunnel randomly. Craft stop at the river: bucket fill, flint from gravel, boat if water travel helps reach lava.</li>
@@ -403,8 +460,8 @@ img{max-width:100%}
   <div class="notes" data-notes="overworld"></div>
 </section>
 <section id="bastion" data-search="bastion piglin barter gold pearls obsidian string fire resistance housing bridge stables treasure e-ray pie-ray nether entry f3">
-  <h2>🐷 Bastion</h2>
-  <img class="banner" src="assets/bastion.webp" alt="Voxel bastion in a fiery cavern" loading="lazy">
+  <h2>Bastion routes</h2>
+
   <p class="lede">Job: turn gold blocks into <strong>pearls, obsidian, string, and fire resistance</strong>, then leave. Loot the checklist, not the whole bastion.</p>
   <div class="jump"><a href="#nether-entry">Nether entry / F3</a><a href="#finding-structures">Finding structures</a><a href="#bastion-types">Bastion types</a><a href="#bartering">Bartering</a><a href="#bastion-leaks">Common leaks</a></div>
 
@@ -413,14 +470,14 @@ img{max-width:100%}
     <li><strong>Gold armor on before you move</strong> (if you have it). No gold = every piglin is hostile.</li>
     <li><strong>F3 glance:</strong> note portal coords (screenshot), biome, and your distance from 0,0. In Ranked the intended bastion is within 14 chunks of 0,0 and the fortress within 16 chunks of the bastion — so travel <em>toward origin</em> first unless you can see a structure.</li>
     <li><strong>Biome read:</strong> bastions generate in every nether biome except basalt deltas. Crimson forest = piglins/hoglins everywhere; soul sand valley = skeletons + ghasts, slow soul sand — bridge or pearl, don't walk it; warped forest = safest travel, endermen for emergency pearls.</li>
-    <li><strong>Terrain read:</strong> lava ocean = bridge/boat-on-lava (strider) or pearl across; don't swim. High spawn (Y 90+) = dig/pearl down carefully. Buried spawn = dig out toward origin, listen for piglins/blazes through walls.</li>
+    <li><strong>Terrain read:</strong> lava ocean = protected bridge, saddled strider with warped fungus on a stick, or a safe pearl landing; boats cannot float on lava. Don't swim without active fire resistance. High spawn (Y 90+) = dig/pearl down carefully. Buried spawn = dig out toward origin, listen for piglins/blazes through walls.</li>
     <li><strong>Eat to full</strong> before routing. Bastion deaths are fall + piglin at low HP.</li>
   </ol>
 
   <h3 id="finding-structures">Finding bastion &amp; fortress with F3</h3>
   <table class="priority"><tr><th>Tool</th><th>How</th><th>What it finds</th></tr>
     <tr><td>E-ray</td><td>F3 open, FOV 30, pan slowly watching the <code>E:</code> entity count</td><td><strong>Bastion.</strong> Dozens of piglins/hoglins = entity spike in that direction. Narrow FOV makes the spike directional. Travel 50–100 blocks toward it, re-pan.</td></tr>
-    <tr><td>Pie-ray</td><td><span class="kbd">Shift+F3</span> → number keys into <code>root.gameRenderer.level.entities</code> → watch <code>blockEntities</code> / spawner slice; <span class="kbd">0</span> goes back up</td><td><strong>Fortress.</strong> Blaze spawners + chests are block entities. Slice grows when facing the spawner. Also confirms buried treasure chests.</td></tr>
+    <tr><td>Pie-ray</td><td><span class="kbd">Shift+F3</span> → <code>root.tick.level.entities.blockEntities</code>; select by labels, <span class="kbd">0</span> goes back up</td><td><strong>Fortress candidate:</strong> look for a mob spawner. Treasure’s magma-cube spawner is a false positive. This is not the rendering branch used for mapless treasure; see the <a href="#debug">debug field kit</a>.</td></tr>
     <tr><td>Sound</td><td>Headphones, hostile volume up</td><td>Piglin grunts = bastion near; blaze crackle/wither skeleton rattling = fortress. Directional audio is free information.</td></tr>
     <tr><td>Sight</td><td>High ground, Thin mode (Z) for bridging vision</td><td>Blackstone mass = bastion; dark brick bridges = fortress. In Ranked terrain between portal→bastion→fortress is checked to be traversable, so a sane path exists.</td></tr>
   </table>
@@ -438,20 +495,22 @@ img{max-width:100%}
     <tr><td><img class="ic" src="assets/items/obsidian.png" alt="">Obsidian</td><td>10</td><td>20</td><td>Blind portal + spare</td></tr>
     <tr><td><img class="ic" src="assets/items/string.png" alt="">String</td><td>24</td><td>48</td><td>12 string = 1 bed; scale by beds you entered with</td></tr>
     <tr><td>Fire resistance</td><td>0</td><td>1 potion</td><td>Blaze fight safety; splash &gt; drink</td></tr>
-    <tr><td><img class="ic" src="assets/items/crying_obsidian.png" alt="">Crying obsidian</td><td>0</td><td>6+</td><td>Respawn anchors (6 crying + 3 glowstone dust each)</td></tr>
+    <tr><td><img class="ic" src="assets/items/crying_obsidian.png" alt="">Crying obsidian</td><td>0</td><td>6+</td><td>Respawn anchors (6 crying obsidian + 3 glowstone blocks each; extra glowstone to charge)</td></tr>
     <tr><td>Food / arrows / armor</td><td>topped up</td><td>—</td><td>Bastion chests: cooked porkchops, arrows, iron/diamond gear</td></tr>
   </table>
   <p><strong>Bed math:</strong> 4 string → 1 wool, 3 wool → 1 bed, so <strong>12 string = 1 bed</strong>. Village 4 beds + 48 string = 8 beds. Entered with 0 beds (shipwreck/temple/ruined portal)? 48 string only makes 4 — trade more or take crying obsidian for anchors.</p>
-  <p><strong>Gold math:</strong> 1 gold block = 9 ingots = 9 barters; ~8 blocks ≈ 72 barters. In Ranked, barter RNG is standardized — 6 obsidian trades + 3 pearl trades guaranteed within the first 72 barters, identical for both players. Past 8 blocks with no pearls, you're not unlucky, they're queued: keep trading. In RSG pearls are ~2.2% per barter (2–4 when it hits); extra gold is insurance.</p>
+  <p><strong>Gold math:</strong> 1 gold block = 9 ingots = 9 barters; ~8 blocks ≈ 72 barters. In Ranked, barter RNG is standardized — 6 obsidian trades + 3 pearl trades guaranteed within the first 72 barters, identical for both players. Past 8 blocks with no pearls, you're not unlucky, they're queued: keep trading. In Java 1.16.1 RSG pearls are ~4.73% per barter (4–8 when it hits); extra gold is insurance.</p>
 
   <h3 id="bastion-types">Bastion types: what to prioritize in each</h3>
   <p>All bastions have <strong>ramparts</strong> (the big side walls) with chests — in Ranked they guarantee 3+ iron and 5+ obsidian. If you entered without an iron pick (ruined portal), ramparts are stop #1. 1.16.1 has no piglin brutes.</p>
   <div class="grid">
-    <div class="card"><h4>Bridge — learn first</h4><p>Long bridge, gold blocks at the far end, lodestone chest. Route: cross, mine the end gold, dig in under the bridge end and barter in a pit. Beginner-friendly, hard to get lost. Iron may be in the lodestone chest.</p></div>
-    <div class="card"><h4>Housing — most common</h4><p>Housing units around a center, triple chest on a rampart. Route top-down: rampart chests → unit gold → barter inside a unit with doorways blocked. Safest trading of any type; iron/obsidian can be in any chest.</p></div>
-    <div class="card"><h4>Stables — hardest routing</h4><p>Multiple levels, gaps in floors, pens. Route level by level, watch falls through gaps. Ranked guarantees 2 good gaps, or 1 gap + a triple-chest rampart. Drill this one specifically in practice.</p></div>
-    <div class="card"><h4>Treasure — richest</h4><p>Central lava pit, magma cube spawner, best chests (diamond gear, obsidian, arrows, crying obsidian). Loot chests, mine the gold around the center, barter dug into a wall. Most dangerous: lava + falls + spawner.</p></div>
+    <article class="card bastion-route" id="route-bridge"><img src="assets/routes/bridge.svg" alt="Orientation diagram: chalice, long bridge, and separated left and right ramparts" width="480" height="200" loading="lazy"><h4>01 / Bridge</h4><p><strong>Identify:</strong> long bridge with a gold chalice at the outer end. Two separated ramparts; taller triples hold more pigs and chests than singles.</p><ol><li>Start at the <strong>chalice</strong>. Read left/right looking toward the ramparts. Mine the main gold before starting trades.</li><li>Choose a <strong>triple rampart</strong> if present. Double single needs its own collection route; do not pretend it is a triple.</li><li>Use the demonstrated placements to funnel pigs into a contained barter hole. Feed chalice gold, loot rampart chests while trades process.</li><li>Collect required trades, read the fortress direction, leave from the useful side.</li></ol><p><strong>Watch:</strong> hoglins on the upper bridge and crossbow sightlines. Set the funnel before sorting inventory.</p><p class="source">Beginner routes: <a href="https://www.youtube.com/watch?v=EApcg2Z8MSs">right triple</a> · <a href="https://www.youtube.com/watch?v=Auff9WZvl7E">left triple</a> · <a href="https://www.youtube.com/watch?v=Zf8eYTZIzWg">double triple</a> · <a href="https://www.youtube.com/watch?v=NX0EFsZza74">double single</a> · <a href="https://www.youtube.com/watch?v=KlxbXsUFxrg">buried / no info</a></p></article>
+    <article class="card bastion-route" id="route-housing"><img src="assets/routes/housing.svg" alt="Orientation diagram: outer housing around a soul-sand courtyard beside two joined ramparts" width="480" height="200" loading="lazy"><h4>02 / Housing</h4><p><strong>Identify:</strong> rooms surrounding a soul-sand courtyard beside two adjacent ramparts. The right rampart, viewed from outer housing, has top triple chests.</p><ol><li>Use the beginner <strong>top-down</strong> start. With armor, reach the top and loot. Without gold armor, get protection from the accessible top triple or bottom double chest first.</li><li>Reach the <strong>middle gold</strong>; open the demonstrated piglin paths and block unwanted approaches.</li><li>Contain pigs, feed gold, then collect remaining route gold and chests while bartering.</li><li>Short on obsidian? Accessible outer-housing chests can supply it before you commit to more trades.</li></ol><p><strong>Watch:</strong> ceiling lava can flood the whole interior. Use the lava-housing fallback instead of dropping through it.</p><p class="source"><a href="https://www.youtube.com/watch?v=Xc-xxiSdi2w">Beginner top-down demonstration</a> · <a href="https://www.youtube.com/watch?v=C-mzDXru10E">lava housing fallback</a></p></article>
+    <article class="card bastion-route" id="route-stables"><img src="assets/routes/stables.svg" alt="Orientation diagram: three upper ramparts above middle stairs and two variable lower gaps" width="480" height="200" loading="lazy"><h4>03 / Stables</h4><p><strong>Identify:</strong> three ramparts, central stairs, two variable lower gaps, outer hoglin pens. Upper ramparts can be single, lantern/double, or triple.</p><ol><li>Reach the <strong>top of the middle stairs</strong>. Read both side gaps before choosing a route.</li><li>A <strong>good gap</strong> offers piglins and gold behind chiseled blackstone. At the specific front opening shown in the tutorial, good is one block tall; bad is two. Do not apply this test to arbitrary holes.</li><li>Use a practiced <strong>good-gap route</strong>; otherwise choose the <strong>triple-rampart route</strong>. A triple also hides four gold blocks behind chiseled blackstone about halfway down.</li><li>Open piglin paths, contain and feed pigs, then loot and collect from cover.</li></ol><p><strong>Watch:</strong> RSG can generate poor combinations. A bad gap is not a reason to dig randomly for good-gap gold. Avoid exposed lower hoglin pens.</p><p class="source"><a href="https://www.youtube.com/watch?v=iTgE6-2C8cU">Beginner gap + triple routes and exact gap checks</a></p></article>
+    <article class="card bastion-route" id="route-treasure"><img src="assets/routes/treasure.svg" alt="Orientation diagram: two ramparts connected by bridge to large treasure cube; beginner route stays in ramparts" width="480" height="200" loading="lazy"><h4>04 / Treasure</h4><p><strong>Identify:</strong> enormous cube with lava and magma-cube spawner at the bottom, connected by a bridge to two tall ramparts.</p><ol><li>Start at the <strong>connecting bridge</strong> with about 28 building blocks. Its two gold blocks can make a helmet; skip that detour if already protected.</li><li>Climb the rampart stairs, opening the specified piglin paths. Connect the two ramparts near the top.</li><li>Build the top <strong>1×1 piglin pit</strong>, mine upper rampart gold, feed pigs, loot rampart chests.</li><li>Check trades first. <strong>Bottom gold is backup, not the default beginner route.</strong> Plan fire resistance and an escape before descending.</li></ol><p><strong>Watch:</strong> the magma spawner contaminates fortress pie reads. Use the top vantage to look for a fortress; do not dive just to remove the spawner.</p><p class="source"><a href="https://www.youtube.com/watch?v=gf4nge2Ki7A">Beginner upper-rampart route</a> · <a href="https://www.youtube.com/watch?v=iPfwsaseLuo">backup gold safety</a></p></article>
   </div>
+  <p class="source">Guide basis: <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-3-the-nether-part-1-WmN8KSvRDDz">Chapter 3: Housing &amp; Treasure</a> · <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-4-the-nether-part-2-JmXgimK5csT">Chapter 4: Bridge &amp; Stables</a>. Diagrams are orientation aids, not block-accurate maps. Watch the linked beginner videos for exact placements, then drill in creative before adding mobs.</p>
+  <div class="jump"><a href="#route-bridge">Bridge</a><a href="#route-housing">Housing</a><a href="#route-stables">Stables</a><a href="#route-treasure">Treasure</a></div>
   <details class="deep"><summary>Piglin aggro rules (even in gold armor)</summary>
     <ul>
       <li>Gold armor stops <em>unprovoked</em> aggro only. These still aggro nearby piglins: <strong>opening a chest, mining gold blocks in view, hitting a piglin, breaking a gold block</strong>.</li>
@@ -481,25 +540,28 @@ img{max-width:100%}
   <div class="notes" data-notes="bastion"></div>
 </section>
 <section id="fortress" data-search="fortress blaze rods spawner blind travel coordinates ninjabrain eye measuring boat stronghold ring">
-  <h2>🔥 Fortress &amp; Blind</h2>
+  <h2>Fortress &amp; blind</h2>
   <div class="jump"><a href="#fortress-route">Fortress</a><a href="#blind-math">Blind math</a><a href="#measuring">Eye measuring</a><a href="#travel-dig">Travel &amp; dig</a></div>
 
   <h3 id="fortress-route">Fortress: 7 rods and out</h3>
   <ul>
-    <li><strong>6 rods minimum, 7 comfortable.</strong> 1 rod = 2 powder = 2 eyes: 6 rods = exactly 12 eyes, zero margin for eye breaks or a 12-eye portal. 7 rods = 14 eyes is the real target. The 8th “just in case” rod is how blinds slip by minutes.</li>
-    <li><strong>Find the spawner</strong> with pie-ray (blockEntities/spawner slice) or blaze sounds. Fight from a <strong>blocked-off room / 2-high doorway</strong> so blazes can't fly off or shoot from above.</li>
+    <li><strong>6 rods minimum, 7 comfortable.</strong> 1 rod = 2 powder = 2 eyes: 6 rods = exactly 12 eyes, with no margin for broken throws if all 12 frames are empty. 7 rods = 14 eyes is the real target. The 8th “just in case” rod is how blinds slip by minutes.</li>
+    <li><strong>Read the two wings:</strong> roofed corridors/chests are the interior wing; open bridges and blaze spawners are the exterior wing. The lava-well room connects them. If you enter through roofed halls, route toward that connection instead of full-looting dead ends. <a href="https://www.youtube.com/watch?v=6uDF7Scczoo">Watch fortress navigation</a>.</li>
+    <li><strong>Find the spawner</strong> with <code>root.tick.level.entities.blockEntities</code> → <code>spawner</code>, or blaze sounds. A Treasure bastion’s magma-cube spawner is a false positive. Look for actual blaze cages/open bridges, not just a pie slice.</li>
+    <li><strong>Make room for spawns, then stay close.</strong> Clear obstructing blocks around the cage using the demonstrated manual setup; stay within 16 blocks so it stays active. Bring blazes into a safe melee area rather than letting them accumulate around the cage. A two-high shelter helps against wither skeletons but is not a substitute for clearing the spawner.</li>
     <li><strong>Fire resistance before the spawner</strong>, not at 3 hearts. No fire res? Shield up, fight in the doorway, eat between waves, use blocks to break line of sight.</li>
     <li><strong>Wither skeletons:</strong> avoid — doorways are defense (they're 3 tall, you're 2). Wither effect + blaze fireball is a death combo. Shield for skeleton archers.</li>
-    <li><strong>Blaze bed</strong> (bed explosion at spawner) only with spare beds (6+ total) and a drilled setup. Beginner default: skip, just fight.</li>
+    <li><strong>Spawner clearing:</strong> manual mining is the beginner default; bed/TNT clearing needs exact protection and enough End explosives left afterward. <strong>Never destroy the blaze spawner.</strong> <a href="https://www.youtube.com/watch?v=Fmyr3RGC5cU">Manual, bed, and TNT setup demonstration</a>.</li>
+    <li><strong>Biome + render distance:</strong> the guide’s 5-render-distance natural-blaze strategy is an advanced option in soul-sand valleys/warped forests, not a general speed toggle. It increases fortress mobs including dangerous skeletons. Use a controlled spawner while learning; do not change simulation settings blindly.</li>
     <li>Nether wart / soul sand: not needed. Don't detour. Loot fortress chests only if they're on your path (diamonds, gold, saddles are nice, none are required).</li>
-    <li><strong>Leave at 7 rods</strong> and start the blind immediately — pre-craft on the move.</li>
+    <li><strong>Use the wait:</strong> between spawn waves, craft beds/eyes, split blocks, sort the hotbar, and plan the exit without leaving spawner range. Leave when the rod/eye budget is met. <a href="https://www.youtube.com/watch?v=5L4tzKCIb78">Precrafting demonstration</a>.</li>
   </ul>
 
   <h3 id="blind-math">Blind travel: the math</h3>
   <p>Strongholds generate in rings around origin. First ring ≈ <strong>1,280–2,816 overworld blocks</strong> from 0,0. Nether coords ×8 = overworld coords, so a blind portal at <strong>160–350 nether blocks</strong> from origin lands you in/near the first ring.</p>
   <table class="priority"><tr><th>Decision</th><th>Beginner rule</th><th>Why</th></tr>
     <tr><td>Direction</td><td>Keep going the way you're already traveling (bastion → fortress direction), or toward the nearest ring point from your current coords</td><td>Backtracking to a “perfect” blind wastes more than a slightly worse angle</td></tr>
-    <tr><td>Distance</td><td>Magnitude ~200–300 on one axis, near 0 on the other (e.g. 250, 0 or 0, −250)</td><td>Square-ish ring: axis-aligned blinds at ~250 land in the ring most reliably</td></tr>
+    <tr><td>Distance</td><td>Use radial distance <code>√(X² + Z²)</code>, not just the larger axis. (180, 180) is about 255 Nether blocks from origin.</td><td>The ring is radial, not square. Being inside it does not guarantee a nearby stronghold; use the bot’s blind evaluation and avoid needless backtracking.</td></tr>
     <tr><td>Height</td><td>As high Y as practical without a huge climb</td><td>Cleaner overworld spawn (surface vs cave/ocean floor)</td></tr>
     <tr><td>Check</td><td>F3+C in the nether → Ninjabrain evaluates your blind coords</td><td>It tells you how good the blind is before you commit obsidian</td></tr>
   </table>
@@ -508,35 +570,43 @@ img{max-width:100%}
       <li>Craft <strong>eyes</strong> (pearls + blaze powder), <strong>beds</strong> from string/wool, <strong>anchors + glowstone</strong> if going that route, <strong>bow + arrows</strong> if you have string/sticks/flint.</li>
       <li>Hotbar for exit: eyes, beds, blocks (64+), food, boat, pearls, bucket, pick/axe. The exit can be ocean, cliff, or cave — boat and blocks are the insurance.</li>
       <li>Full HP + full hunger before entering. Eat in the nether, not while falling out of the portal.</li>
-      <li>10 obsidian frame, light, go. Keep spare obsidian if you have 20 — a second portal is your mistake insurance.</li>
+      <li>10 obsidian → blind portal. With 20, the remaining 10 enables <strong>Nether travel</strong>: measure in the Overworld, return through the first portal, travel to the predicted target’s X/Z ÷ 8, and build the second portal. This is a planned travel option, not just backup obsidian. Weigh portal/loading time against the surface distance.</li>
     </ul>
   </details>
 
   <h3 id="measuring">Eye measuring (Ninjabrain Bot)</h3>
   <p>Ninjabrain doesn't just triangulate — it models your measurement error and stronghold generation (rings, chunk snapping), then gives candidate locations with a <strong>certainty %</strong>. Certainty is only as honest as your inputs: moving during a throw or a too-low standard deviation makes it overconfident.</p>
   <ol class="steps">
-    <li><strong>Stop properly.</strong> Boat reset (place boat, enter, exit without A/D) or stand completely still 1+ second. Even when F3 coords look stationary, client-server desync means you need the wait. Steering a boat then measuring without resetting is the #1 silent error.</li>
-    <li><strong>30 FOV + EyeZoom</strong> (Toolscreen J). Green boat mode in Ninjabrain if your sensitivity conversion is set up.</li>
+    <li><strong>Stop properly.</strong> Boat reset (place boat, enter, exit without A/D), then settle before measuring. If you have never steered a boat, standing completely still for 1+ second can suffice; standing still does not undo a previously steered boat angle. Even when F3 coords look stationary, client-server desync means you need the wait. Reset after steering.</li>
+    <li><strong>Match the entire configuration.</strong> 30 FOV + your configured tall-resolution/EyeZoom hotkey; Ninjabrain resolution, <code>options.txt</code> sensitivity, and pixel-adjustment type must match. The guide’s green-boat-angle-0 flow uses sensitivity <code>0.02291165</code>; do not copy just one setting. Older blue-boat instructions require explicitly recording the reset angle instead.</li>
     <li><strong>Throw eye, pause-buffer</strong> (double-tap Esc), align crosshair to the <strong>left edge of the eye's middle pixel</strong>. Note the adjustment number + side Ninjabrain/overlay indicates.</li>
-    <li><strong>Unpause, F3+C</strong> to send the measurement, then tap <strong>Left/Right arrows</strong> the indicated number of times (±0.01° per tap).</li>
-    <li><strong>Second throw 50–100+ blocks away</strong>, ideally sideways to the first line, not along it. Two throws from the same spot = one throw with extra steps.</li>
-    <li><strong>Decision rule: &gt;90–95% certainty → go. Low certainty → measure again, never dig on a guess.</strong> A third throw costs one eye (20% break chance each) and saves a 5-minute wrong dig.</li>
+    <li><strong>Unpause, tap F3+C</strong> to send the measurement (do not hold it). Apply the signed <strong>pixel correction</strong> with your configured bot adjustment hotkeys. In the guide’s screenshot, “10 left” means ten Left-arrow presses. This is not a universal ±0.01° per press; the amount depends on your configuration.</li>
+    <li><strong>Read certainty before moving.</strong> A clean high-precision boat measurement may be enough. If confidence is low, use the bot’s suggested sideways displacement (often only a few blocks with this setup), reset properly, and measure again. Ordinary low-precision throws need a larger baseline. Repeating the same bad line is not independent confirmation.</li>
+    <li><strong>Aim for &gt;95% with honest calibration</strong>, not a forced certainty number. Recheck sensitivity, movement, pixel correction, and standard deviation if candidates jump. Each thrown eye has a 20% break chance; count what remains before committing to the dig.</li>
   </ol>
   <div class="callout red"><strong>Common leaks:</strong> measuring right after steering a boat, two throws from the same spot, digging on 60% certainty, standard deviation set lower than your real accuracy. Each costs more than any split above.</div>
 
+  <div class="reference-gallery">
+    <figure><a href="assets/references/boat-status.png"><img src="assets/references/boat-status.png" alt="Ninjabrain Bot screenshot showing the green boat indicator at the top of the calculator" width="320" height="236" loading="lazy"></a><figcaption><strong>Boat state:</strong> green means a valid boat angle has been supplied. <a href="https://github.com/Ninjabrain1/Ninjabrain-Bot/wiki/Boat-measurements">Official Ninjabrain tool documentation</a> (older UI; see <a href="https://github.com/Ninjabrain1/Ninjabrain-Bot/releases/tag/1.5.1">1.5.1 setting changes</a>).</figcaption></figure>
+    <figure><a href="assets/references/eye-center-pixel.jpg"><img src="assets/references/eye-center-pixel.jpg" alt="Original guide screenshot magnifying the ender eye texture so its middle pixel can be identified" width="981" height="837" loading="lazy"></a><figcaption><strong>Find the pixel:</strong> use the left edge of the middle pixel, not the fuzzy outer edge of the eye.</figcaption></figure>
+    <figure><a href="assets/references/eye-pixel-alignment.png"><img src="assets/references/eye-pixel-alignment.png" alt="Guide screenshot marking the correct pixel with a red vertical line aligned to the overlay’s 10-left marker" width="482" height="558" loading="lazy"></a><figcaption><strong>Read the correction:</strong> the author’s red guide line marks “10 left.” Click either screenshot to inspect the original pixels in a new tab.</figcaption></figure>
+  </div>
+  <p class="source">Pixel images: original draconix/Couriway <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-1-setup-and-introduction-to-minecr-27gkaYtpx61">guide setup screenshots</a>. These are source-author references, not Mojang-published instructions or generated illustrations. The bot image comes from its maintainers.</p>
+
   <h3 id="travel-dig">Travel &amp; dig</h3>
   <ul>
-    <li>Travel to the coords Ninjabrain gives — <strong>(4,4) display = starter staircase</strong> if you set it that way. Use the F3 <code>Block:</code> line, not <code>XYZ:</code>.</li>
-    <li><strong>Dig a staircase</strong>, not straight down (lava/cave falls, and you need a way back up). Portal room is usually low Y (~20–50).</li>
+    <li>Read whether the bot is displaying the target <strong>chunk</strong> or the starter-staircase block. Local chunk X/Z <strong>4,4</strong> is the staircase reference in this version. Use F3’s block/chunk-local coordinates correctly; do not mistake local 4,4 for world X/Z 4,4.</li>
+    <li><strong>Dig a safe two-column shaft/staircase adjacent to the center</strong> (local 3–5), checking below each step. The exact middle of the starter spiral can drop a careless straight-down dig into lava. Listen and adjust; no single Y guarantees a portal room.</li>
     <li><strong>Listen:</strong> silverfish sounds = portal room nearby. Lava + silverfish spawner = you've found it.</li>
     <li>Wrong dig (no stronghold at depth)? Don't keep digging deeper forever — surface, throw another eye, re-measure. The certainty lied because an input was bad.</li>
     <li>Inventory entering the dig: 12+ eyes (minus throws), 4+ beds, axe, food, 1 stack blocks, 2–4 spare pearls, bucket.</li>
   </ul>
+  <p class="source">Guide references: <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-4-the-nether-part-2-JmXgimK5csT">Chapter 4: fortress</a> · <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-5-the-post-blind-split-vjfHN8lgi7o">Chapter 5: precrafting, measuring, and travel</a>. Read tool settings against the version you actually use.</p>
   <div class="notes" data-notes="fortress"></div>
 </section>
 <section id="stronghold" data-search="stronghold portal room end dragon one cycle beds anchors crystals navigation">
-  <h2>👁️ Stronghold &amp; End Fight</h2>
-  <img class="banner" src="assets/end.webp" alt="Voxel dragon circling obsidian pillars" loading="lazy">
+  <h2>Stronghold &amp; End fight</h2>
+
   <div class="jump"><a href="#stronghold-nav">Stronghold nav</a><a href="#portal-room">Portal room</a><a href="#one-cycle">One-cycle</a><a href="#failed-cycle">Failed cycle</a></div>
 
   <h3 id="stronghold-nav">Stronghold navigation</h3>
@@ -545,14 +615,15 @@ img{max-width:100%}
     <li><strong>Mark visited corridors</strong> (block in the doorway, torch, break a brick) so you don't loop. Strongholds are mazes; unmarked, you'll pass the same junction 3 times.</li>
     <li><strong>Check staircases both ways</strong> — portal rooms hide above/below corridor level. Dead ends with chests: loot only if it's instant (pearls, iron, food); don't inventory-manage in a maze.</li>
     <li><strong>Don't dig through walls</strong> unless you hear silverfish / see portal-room bricks through a gap. Random digging is slower than routing and can drop you in lava/caves.</li>
-    <li>Silverfish from the spawner: block the spawner or kill them fast — they call friends from infested bricks and shred HP while you're placing eyes.</li>
+    <li><strong>Portal-room information is not a compass.</strong> Silverfish sounds can come from infested bricks; seeing a profiler spawner entry only establishes a loaded spawner. The guide’s advanced preemptive navigation method needs its own practiced search procedure. <a href="https://www.youtube.com/watch?v=1Kv5gbhzltc">Mari’s navigation demonstration</a> · <a href="https://docs.google.com/document/d/1Xnmki5jOwuiwVnyv1b3VJLpiDWfNixgKW3zQowmpsYo/edit">written method</a>.</li>
+    <li>Once inside the portal room, <strong>break the silverfish spawner</strong> if it threatens eye placement (unlike the blaze spawner you need for farming). Avoid chipping random infested bricks while surrounded.</li>
   </ul>
 
   <h3 id="portal-room">Portal room checklist</h3>
   <ul>
     <li><strong>Count pre-filled eyes first:</strong> each frame has a 10% chance to already hold an eye. Eyes needed = 12 − filled. Count before panicking about eye math.</li>
-    <li>Block the silverfish spawner, eat to full, order hotbar: beds, axe, blocks, pearls, food, bucket, bow.</li>
-    <li>Optional: set spawn with a bed <em>outside</em> the portal room (sleep, then break it) if death would be catastrophic — costs time, beginner insurance only.</li>
+    <li>Disable the silverfish spawner, eat to full, order hotbar: beds, axe, blocks, pearls, food, bucket, bow. Keep the spare obsidian/crying obsidian needed for your practiced fountain setup.</li>
+    <li>Optional survival fallback: set spawn with a bed <em>outside</em> the portal room and <strong>leave that bed intact with a safe respawn space</strong>. Breaking it removes the spawn fallback. Do not spend one of your last fight beds on this without recounting.</li>
   </ul>
   <ul class="check" data-check="end">
     <li><input type="checkbox"><span>Beds 4 minimum, 6–8 comfortable (or anchors + glowstone)</span></li>
@@ -564,17 +635,33 @@ img{max-width:100%}
     <li><input type="checkbox"><span>Water bucket</span></li>
   </ul>
 
-  <h3 id="one-cycle">End fight: one-cycle basics</h3>
-  <ul>
-    <li><strong>Spawn platform → island:</strong> bridge or pearl across. Don't look at endermen — crosshair at block level, pumpkin is not a strategy.</li>
-    <li>Dragon = <strong>200 HP</strong>. When she <strong>perches on the fountain</strong>, place a bed at her head, shield behind a block, click as her head dips. Repeat per bed.</li>
-    <li><strong>4 beds</strong> with good timing; <strong>6–8</strong> gives misses. Placement height/position errors halve damage — drill the exact setup in practice (MPK endgame) before expecting it in runs.</li>
-    <li><strong>Timing cue:</strong> explode when her head is lowest / starting to rise. Too early = small damage, too late = she flies off and crystals heal her.</li>
-    <li>One-cycle <strong>ignores most crystals</strong> — bed damage outpaces healing. A bow/axe fallback must destroy crystals first.</li>
-    <li>Don't stand in <strong>breath clouds</strong>; keep pearls/water ready for <strong>charge knockback</strong>; a wall at the fountain helps.</li>
-    <li><strong>Anchors</strong> explode like beds (charge with glowstone, click again) — the route when string was low but crying obsidian was high. Same timing, extra click.</li>
-    <li><strong>Zero-cycle</strong> (killing her before the first perch ends) is a later optimization. Consistent one-cycles first.</li>
-  </ul>
+  <h3 id="one-cycle">End fight: one-cycle setup and timing</h3>
+  <p><a class="watch" href="https://www.youtube.com/watch?v=JaVyuTyDxxs">Watch Marcus’s one-cycle tutorial</a> · <a href="https://www.youtube.com/watch?v=WLopBQtv1Aw">Halfbow’s alternative explanation</a>. Both are recommended by the guide. Videos open in the site player; a YouTube fallback is always available.</p>
+  <ol class="steps">
+    <li><strong>Reach the island safely.</strong> Bridge or pearl from the platform. Keep your view about 20° above/below the horizon to avoid endermen; use F5 to watch the dragon without staring through endermen.</li>
+    <li><strong>Use the practiced fountain setup.</strong> For the tutorial’s north/south approach, place obsidian or crying obsidian at the north/south side of the central pillar and keep an explosion-resistant block between your body and the explosive. Your body is lower than the bed/pillow, not standing beside it at head height. Copy the demonstrated relative placement; a universal world-Y number is not a timing rule.</li>
+    <li><strong>Wait away from the fountain on the opposite side.</strong> Watch the approach between the two towers. A committed sharp turn (“snap”), sometimes preceded by slight backward movement, signals the landing approach; simply flying low near the center is not enough. Prepare the return pearl before the approach, not after the head arrives.</li>
+    <li><strong>Read the swing before you commit.</strong> The dragon leans/moves toward the side the head will swing to. Move to that side, almost under your obsidian, so the head stays visible. Left/right is relative to your view, not a permanently “good” compass side.</li>
+    <li><strong>F3+B: watch the small inner head hitbox.</strong> Detonate as it crosses the bed’s <strong>pillow</strong> at the demonstrated bedrock-pillar edge. The pillow is the explosion center; the large body/wings are not the timing target. Each explosion damages and knocks the dragon up to preserve the next swing.</li>
+  </ol>
+  <table><tr><th>Height you see</th><th>Action</th><th>Why</th></tr>
+    <tr><td>Head too high above the pillow</td><td>Still explode on the head pass rather than skipping a whole rotation</td><td>Damage is lower, but knockback helps prevent the next swing becoming too low</td></tr>
+    <tr><td>Head at the practiced sweet spot</td><td>Explode as the small hitbox crosses the pillow/pillar edge</td><td>Close head-to-explosion distance gives strong damage; this is the reliable four-bed timing</td></tr>
+    <tr><td>Head too low / about to clip the bed</td><td>Trigger earlier than the normal sweet-spot timing</td><td>Waiting for a “lowest point” can let the dragon break the bed or flip out of your view</td></tr>
+  </table>
+  <p><strong>4 beds is an execution target; 6–8 is a learning buffer.</strong> The goal is to kill during the landing approach before the sitting/scanning phase. If it lands fully, after taking over 50 damage it leaves again. A bed spam rhythm without reading height is not a consistent one-cycle.</p>
+  <div class="reference-gallery end-visuals">
+    <figure><a href="assets/references/one-cycle-setup.png"><img src="assets/references/one-cycle-setup.png" alt="Actual Minecraft screenshot of a fountain setup: obsidian above a support block at the side of the central bedrock pillar, with player cover below" width="1920" height="1080" loading="lazy"></a><figcaption><strong>Placement / protection:</strong> source screenshot of the basic obsidian setup. Compare the block relative to the pillar and the lower player space; use the tutorial for bed placement. <a href="https://mcsr.miraheze.org/wiki/File:Basic_obsidian_one_cycle_setup.png">Original screenshot by ExeRSolver</a>.</figcaption></figure>
+    <figure><video controls muted playsinline preload="none" aria-label="Gameplay reference: dragon snap into the landing approach" aria-describedby="perch-cue"><source src="https://static.wikitide.net/mcsrwiki/8/89/Dragon_snap.mp4" type="video/mp4"></video><figcaption id="perch-cue"><strong>Recognize a perch:</strong> replay the sharp turn toward the fountain. This short gameplay clip shows the “snap,” not just a dragon flying over the island. <a href="https://mcsr.miraheze.org/wiki/File:Dragon_snap.mp4">Original clip by ExeRSolver</a>.</figcaption></figure>
+    <figure><video controls muted playsinline preload="none" aria-label="Gameplay reference: four-bed one-cycle, head swing and timing" aria-describedby="swing-cue"><source src="https://static.wikitide.net/mcsrwiki/5/59/4_Bed_One_Cycle.mp4" type="video/mp4"></video><figcaption id="swing-cue"><strong>Read height + swing:</strong> watch the head’s lateral pass and the small head hitbox relative to the pillow before each explosion. Replay slowly with the player’s speed control, then drill the same cue in practice. <a href="https://mcsr.miraheze.org/wiki/File:4_Bed_One_Cycle.mp4">Original four-bed clip by ExeRSolver</a>.</figcaption></figure>
+  </div>
+  <p class="source">Visuals are real community-captured Minecraft gameplay from the <a href="https://mcsr.miraheze.org/wiki/One_cycle">MCSR one-cycle reference</a>, not generated diagrams or Mojang-published tutorials. Wiki media are credited under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> unless otherwise noted on the source file. External clips load when played. The Marcus tutorial explains high/optimal/low examples; do not substitute the guide’s tower-specific zero-cycle heights.</p>
+  <details class="deep"><summary>Anchors, crystals, and the difference from zero-cycle</summary><ul>
+    <li><strong>Anchors:</strong> pre-place above blast-resistant cover and charge with glowstone before the approach. Trigger with a non-glowstone item; otherwise you can add a charge instead of exploding it. Pre-placed one-cycle anchors are generally used before beds. Their explosion center/placement is different: practice that setup instead of assuming “same timing, extra click.”</li>
+    <li><strong>Crystals:</strong> a clean one-cycle usually does not require clearing them first. If you miss the cycle and need a conventional fight, break healing crystals and wait for a safe perch; avoid breath clouds and keep pearls/water ready.</li>
+    <li><strong>Zero-cycle:</strong> killing during the initial flight-node sequence <em>before the normal fountain perch</em>, not simply killing on the first perch. It has different setups/heights and is outside this beginner checklist.</li>
+  </ul></details>
+  <p class="source">Checked against <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-6-the-end-I88hY9AXfrU">Guide Chapter 6</a>, Marcus’s demonstration, and the MCSR one-cycle reference.</p>
 
   <h3 id="failed-cycle">Failed one-cycle ≠ reset</h3>
   <ul>
@@ -586,7 +673,7 @@ img{max-width:100%}
   <div class="notes" data-notes="stronghold"></div>
 </section>
 <section id="practice" data-search="practice drills training improvement milestones reset">
-  <h2>🎯 Practice Plan</h2>
+  <h2>Practice plan</h2>
   <p class="lede">Drill splits separately until automatic, then add speed. Weakest split first, 15–20 minutes each.</p>
   <ol>
     <li><strong>Overworld enters</strong> — village route + portal cast until sub-4:00 enters feel boring.</li>
@@ -612,7 +699,7 @@ img{max-width:100%}
 </section>
 
 <section id="log" data-search="progress log splits personal best pb record runs">
-  <h2>📓 My Progress Log</h2>
+  <h2>My progress log</h2>
   <p class="lede">Saved in your browser only. Log every completion: splits + worst segment + one lesson.</p>
   <form class="logform" id="logForm">
     <input type="text" name="date" placeholder="Date" required>
@@ -626,13 +713,13 @@ img{max-width:100%}
     <button type="submit">Add run</button>
   </form>
   <div style="overflow-x:auto"><table id="logTable">
-    <tr><th>Date</th><th>Mode</th><th>Enter</th><th>Bastion out</th><th>Blind</th><th>End</th><th>Credits</th><th>Lesson</th><th></th></tr>
+    <tr><th>Date</th><th>Mode</th><th>Enter</th><th>Bastion out</th><th>Blind</th><th>End</th><th>Credits</th><th>Lesson</th><th>Actions</th></tr>
   </table></div>
   <div class="notes" data-notes="log"></div>
 </section>
 
 <section id="links" data-search="links resources guide metafy discord tools downloads">
-  <h2>🔗 Links</h2>
+  <h2>Sources &amp; tools</h2>
   <ul>
     <li><a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-1-setup-and-introduction-to-minecr-27gkaYtpx61">Ultimate Minecraft Speedrun Guide (Metafy)</a> — full chapters + route videos</li>
     <li><a href="https://wiki.mcsrranked.com/gameplay/seed">MCSR Ranked wiki — filtered seeds</a></li>
@@ -655,29 +742,34 @@ img{max-width:100%}
 
 <script>
 const KEY='mcsr-bible-v1';
-let state=JSON.parse(localStorage.getItem(KEY)||'{"notes":{},"checks":{},"log":[]}');
-const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const validState=s=>s&&typeof s==='object'&&s.notes&&typeof s.notes==='object'&&!Array.isArray(s.notes)&&Object.values(s.notes).every(v=>typeof v==='string')&&s.checks&&typeof s.checks==='object'&&!Array.isArray(s.checks)&&Object.values(s.checks).every(v=>Array.isArray(v)&&v.every(x=>x===null||typeof x==='boolean'))&&Array.isArray(s.log)&&s.log.every(r=>r&&typeof r==='object'&&Object.values(r).every(v=>typeof v==='string'));
+let state={notes:{},checks:{},log:[]};
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(validState(stored))state=stored;}catch(e){/* Keep the reference usable when browser storage is unavailable. */}
+let storageWarning=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){if(!storageWarning){alert('Browser storage is unavailable or full. Export your notes before leaving this page.');storageWarning=true;}return false;}};
 
 // Wrap tables so wide ones scroll sideways instead of breaking the layout on mobile
 document.querySelectorAll('table').forEach(t=>{
   if(t.parentElement.classList.contains('tablewrap'))return;
   const w=document.createElement('div'); w.className='tablewrap';
+  w.tabIndex=0; w.setAttribute('role','group'); w.setAttribute('aria-label','Reference table — scroll horizontally if needed');
   t.parentNode.insertBefore(w,t); w.appendChild(t);
 });
 
 // Per-section notes
 document.querySelectorAll('[data-notes]').forEach(box=>{
   const id=box.dataset.notes;
-  box.innerHTML=`<label>📝 My notes</label>
-    <textarea placeholder="Your notes for this section — saved automatically in your browser…"></textarea>
+  box.innerHTML=`<label for="notes-${id}">My notes</label>
+    <textarea id="notes-${id}" placeholder="Your notes for this section — saved automatically in your browser…"></textarea>
     <div class="saved"></div>`;
   const ta=box.querySelector('textarea'), msg=box.querySelector('.saved');
   ta.value=state.notes[id]||'';
   let t;
   ta.addEventListener('input',()=>{
-    state.notes[id]=ta.value; save();
-    msg.textContent='Saving…'; clearTimeout(t);
-    t=setTimeout(()=>msg.textContent='Saved ✓ '+new Date().toLocaleTimeString(),400);
+    state.notes[id]=ta.value; const saved=save();
+    clearTimeout(t);
+    msg.textContent=saved?'Saving…':'Not saved to browser — export before leaving.';
+    if(saved)t=setTimeout(()=>msg.textContent='Saved ✓ '+new Date().toLocaleTimeString(),400);
   });
 });
 
@@ -701,7 +793,7 @@ function renderLog(){
       const td=document.createElement('td'); td.textContent=v||''; tr.appendChild(td);
     });
     const td=document.createElement('td');
-    const b=document.createElement('button'); b.textContent='✕'; b.className='ghost'; b.type='button';
+    const b=document.createElement('button'); b.textContent='✕'; b.className='ghost'; b.type='button'; b.setAttribute('aria-label',`Delete run ${r.date||i+1}`);
     b.onclick=()=>{state.log.splice(i,1);save();renderLog();};
     td.appendChild(b); tr.appendChild(td); table.appendChild(tr);
   });
@@ -723,14 +815,10 @@ new IntersectionObserver(es=>es.forEach(e=>{
   }),{rootMargin:'-30% 0px -60% 0px'}).observe(sec);
 });
 
-// Search filter
-const q=document.getElementById('q');
-q.addEventListener('input',()=>{
-  const term=q.value.trim().toLowerCase();
-  document.querySelectorAll('main section').forEach(s=>{
-    const hay=(s.textContent+' '+(s.dataset.search||'')).toLowerCase();
-    s.classList.toggle('hidden',!!term&&!hay.includes(term));
-  });
+// Labels for persistent checklist controls.
+document.querySelectorAll('.check li').forEach(li=>{
+  const cb=li.querySelector('input'),text=li.querySelector('span');
+  if(cb&&text){const label=document.createElement('label');label.textContent=text.textContent;cb.id=`check-${li.parentElement.dataset.check}-${[...li.parentElement.children].indexOf(li)}`;label.htmlFor=cb.id;text.replaceWith(label);}
 });
 
 // Export / import personal data
@@ -745,10 +833,16 @@ document.getElementById('importBtn').onclick=()=>file.click();
 file.addEventListener('change',()=>{
   const f=file.files[0]; if(!f)return;
   f.text().then(txt=>{
-    try{ state=JSON.parse(txt); save(); location.reload(); }
+    try{ const imported=JSON.parse(txt); if(!validState(imported))throw new Error('Invalid export'); state=imported; if(save())location.reload(); }
     catch(e){ alert('That file does not look like an MCSR Bible export.'); }
   });
 });
 </script>
+<dialog id="videoDialog" aria-labelledby="videoTitle" aria-describedby="videoHelp">
+  <div class="video-heading"><h2 id="videoTitle">Guide video</h2><button id="closeVideo" class="ghost" type="button" autofocus>Close video</button></div>
+  <div class="video-stage"><iframe id="videoFrame" title="Guide video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p id="videoHelp">Escape or Close stops playback. Video blocked or unavailable? <a id="videoFallback" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Watch on YouTube in a new tab</a>.</p>
+</dialog>
+<script src="assets/interactions.js"></script>
 </body>
 </html>
