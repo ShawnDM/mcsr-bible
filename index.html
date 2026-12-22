@@ -86,8 +86,51 @@ nav a.sub{padding:5px 12px 5px 26px;font-size:13px;color:#a99572}
 .warn{color:#ffb3b3}.good{color:var(--grass2)}
 ol.steps li{margin:8px 0}
 .kbd{font-family:"Courier New",monospace;background:#0f0c09;border:1px solid var(--line);border-bottom-width:3px;padding:1px 7px;border-radius:6px;color:#fff;font-size:.92em}
-@media(max-width:860px){.layout{grid-template-columns:1fr}nav{position:static}
-  .search{margin-left:0;width:100%}input[type=search]{flex:1}}
+img{max-width:100%}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border-radius:12px}
+.tablewrap table{margin:0}
+@media(max-width:860px){
+  body{overflow-x:clip}
+  header{position:static}
+  .bar{padding:12px 14px;gap:10px}
+  .tag{display:none}
+  .search{margin-left:0;width:100%}
+  input[type=search]{flex:1 1 100%;min-width:0;font-size:16px}
+  .search button{flex:1;min-height:44px}
+  .layout{grid-template-columns:1fr;gap:14px;padding:14px 12px 48px}
+  nav{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:10px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav h3{display:none}
+  nav a{flex:none;padding:9px 13px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;font-size:14px}
+  nav a.sub{padding:9px 11px;font-size:13px;opacity:.85}
+  .hero{padding:44px 20px 24px;min-height:300px;border-radius:22px}
+  .hero p{font-size:15.5px}
+  .items img{width:42px;height:42px}
+  .route span{font-size:12.5px;padding:6px 10px}
+  section{padding:22px 16px;border-radius:20px;scroll-margin-top:76px}
+  section h2{font-size:25px}
+  section h3{font-size:18px}
+  .banner{height:150px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:16px}
+  .tablewrap table{min-width:560px}
+  th,td{padding:8px}
+  .priority td:first-child{white-space:normal}
+  .jump a{padding:10px 13px}
+  .deep{padding:2px 14px}
+  .deep summary{padding:14px 0}
+  .check input{width:22px;height:22px}
+  .logform{grid-template-columns:1fr 1fr}
+  .logform input{min-width:0;font-size:16px}
+  .logform button{grid-column:1/-1;min-height:46px}
+  .notes textarea{font-size:16px}
+  footer{padding:0 14px 44px}
+}
+@media(max-width:420px){
+  .hero h1{font-size:36px}
+  .logform{grid-template-columns:1fr}
+  .items img{width:38px;height:38px}
+}
 </style>
 </head>
 <body>
@@ -614,6 +657,13 @@ ol.steps li{margin:8px 0}
 const KEY='mcsr-bible-v1';
 let state=JSON.parse(localStorage.getItem(KEY)||'{"notes":{},"checks":{},"log":[]}');
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+
+// Wrap tables so wide ones scroll sideways instead of breaking the layout on mobile
+document.querySelectorAll('table').forEach(t=>{
+  if(t.parentElement.classList.contains('tablewrap'))return;
+  const w=document.createElement('div'); w.className='tablewrap';
+  t.parentNode.insertBefore(w,t); w.appendChild(t);
+});
 
 // Per-section notes
 document.querySelectorAll('[data-notes]').forEach(box=>{
