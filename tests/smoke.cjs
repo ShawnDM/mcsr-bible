@@ -19,7 +19,7 @@ const BASE=process.env.BASE_URL||'http://localhost:8765';
       console.log(`layout ${width}: OK`);
     }
     await page.evaluate(async()=>{
-      await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}));
+      await Promise.all([...document.images].filter(i=>i.hasAttribute('src')).map(i=>{i.loading='eager';return i.decode()}));
     });
     assert(await page.evaluate(async()=>{const image=new Image();image.src='assets/panorama.png';await image.decode();return image.naturalWidth>=1024}), 'real panorama, not client-JAR placeholder');
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)),[]);

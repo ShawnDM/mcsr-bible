@@ -372,7 +372,7 @@ img{max-width:100%}
     <li>Wandering the desert for wood after looting instead of grabbing it on approach.</li></ul>
   </details>
 
-  <h3 id="seed-shipwreck">🚢 Shipwreck</h3>
+  <h3 id="seed-shipwreck"><img class="ic" src="assets/items/oak_boat.png" alt="">Shipwreck</h3>
   <p><strong>Character:</strong> fast iron + food, no beds, ocean enter. The wreck itself is your wood supply.</p>
   <table class="priority"><tr><th>Priority</th><th>Grab</th><th>Why / notes</th></tr>
     <tr><td>1</td><td>Treasure chest</td><td>Iron, gold, emeralds, lapis — the iron budget. Usually in the lower/back section of the hull.</td></tr>
@@ -396,7 +396,7 @@ img{max-width:100%}
     <li>Swimming to a distant shore for wood while standing on a wooden ship.</li></ul>
   </details>
 
-  <h3 id="seed-treasure">💎 Buried treasure</h3>
+  <h3 id="seed-treasure"><img class="ic" src="assets/items/diamond.png" alt="">Buried treasure</h3>
   <p><strong>Character:</strong> richest single chest in the overworld (iron, gold, diamonds, TNT, cooked fish, heart of the sea), but you have to find the exact block. Unlocks at 1200+ Elo in Ranked; private rooms always include it.</p>
   <table class="priority"><tr><th>Priority</th><th>Do</th><th>Why / notes</th></tr>
     <tr><td>1</td><td>Locate the chunk</td><td>Treasure generates at <strong>(9, 9) inside its chunk</strong>, under sand/gravel near water. With a map, align the X; mapless, use F3 chunk coords + pie chart.</td></tr>
@@ -413,7 +413,7 @@ img{max-width:100%}
     </ul>
   </details>
 
-  <h3 id="seed-ruined">🟪 Ruined portal</h3>
+  <h3 id="seed-ruined"><img class="ic" src="assets/items/obsidian.png" alt="">Ruined portal</h3>
   <p><strong>Character:</strong> fastest enter in the game, weakest iron. The only seed type where the iron pick is <em>not</em> guaranteed — plan around that.</p>
   <table class="priority"><tr><th>Priority</th><th>Grab / read</th><th>Why / notes</th></tr>
     <tr><td>1</td><td>Chest</td><td>Flint &amp; steel / fire charge (a light is guaranteed), gold armor/tools, obsidian, food, iron nuggets, sometimes a gold block or enchanted golden apple.</td></tr>
@@ -483,7 +483,7 @@ img{max-width:100%}
   </table>
   <ul>
     <li><strong>Order:</strong> bastion first (pearls/obsidian/fire res make the fortress safe), fortress second. Exception: fortress is literally on the way and you have fire res already — still usually bastion first.</li>
-    <li><strong>Note the fortress direction before leaving the bastion</strong> (pie-ray from the bastion edge) so the next split starts immediately.</li>
+    <li><strong>Plan the fortress exit while trades finish:</strong> scan from a safe bastion edge. In single-player, use the <a href="#find-fortress">pie-ray procedure below</a>; on Ranked/servers, prioritize sightlines and the current seed rules instead of assuming the same render-distance detector works.</li>
     <li>Settings that matter: entity distance high (500%) for e-ray; Sodium entity culling off or the counts lie. F3 use marks the run as an F3 run on speedrun.com — normal for this category.</li>
     <li>False spikes exist (random piglin groups, ruined portal chests, spawners in other structures). Confirm by sight before committing to a 200-block detour.</li>
   </ul>
@@ -541,7 +541,30 @@ img{max-width:100%}
 </section>
 <section id="fortress" data-search="fortress blaze rods spawner blind travel coordinates ninjabrain eye measuring boat stronghold ring">
   <h2>Fortress &amp; blind</h2>
-  <div class="jump"><a href="#fortress-route">Fortress</a><a href="#blind-math">Blind math</a><a href="#measuring">Eye measuring</a><a href="#travel-dig">Travel &amp; dig</a></div>
+  <div class="jump"><a href="#find-fortress">Find the fortress</a><a href="#fortress-route">Fortress</a><a href="#blind-math">Blind math</a><a href="#measuring">Eye measuring</a><a href="#travel-dig">Travel &amp; dig</a></div>
+
+  <h3 id="find-fortress">Bastion → fortress: find a direction before you leave</h3>
+  <p>Eat, finish the trade inventory, and note the bastion/return-portal coordinates. Scan from a <strong>safe upper edge</strong> while trades finish: look for dark red nether-brick bridges, fence-topped platforms, and blaze fireballs. A visible fortress beats setting up a detector. Do not pearl blind into lava just because the next split has started.</p>
+  <div class="callout"><strong>Version / mode:</strong> the render-distance pie-ray procedure below is for <strong>Java 1.16.1 single-player</strong>. It relies on loading/unloading the integrated world’s chunks. On multiplayer/Ranked, client render distance does not control server ticking in the same way; do not treat this as a reliable fortress locator there. Follow the current event/server rules.</div>
+  <h4>Read the branch, not the slice angle</h4>
+  <ol class="profiler-path" aria-label="Java 1.16.1 profiler path"><li>root</li><li>tick</li><li>level</li><li>entities</li><li>blockEntities</li><li>spawner</li></ol>
+  <p>Open <kbd>Shift</kbd> + <kbd>F3</kbd>, then press the number beside each branch label; <kbd>0</kbd> goes back. The entry may be shown as <code>minecraft:mob_spawner</code>. A slice means a loaded spawner, <strong>not its compass direction, type, or distance in blocks</strong>. Turning your camera does not turn this ticking branch into radar.</p>
+  <ol class="steps">
+    <li><strong>Establish a clean read.</strong> Stand somewhere safe, note your starting chunk, and allow chunks to load (the tutorial allows 10–20 seconds initially). Drop render distance to 2, close/reopen the profiler, and navigate back to the branch. If a spawner remains genuinely nearby, move safely away before trying to isolate a more distant one.</li>
+    <li><strong>Find the loading boundary.</strong> Raise render distance one chunk at a time with <kbd>F3</kbd> + <kbd>F</kbd> (or Video Settings), waiting for each change. Record the first distance <strong>N</strong> where the spawner entry appears. <kbd>Shift</kbd> + <kbd>F3</kbd> + <kbd>F</kbd> lowers distance; Video Settings is the clearer fallback if shortcuts conflict.</li>
+    <li><strong>Back off one chunk, freshly.</strong> Drop to 2 again, reopen the profiler to clear the stale read, then set <strong>N − 1</strong>. Verify that the entry is absent. If it persists, let chunks unload and refresh again; a remembered slice is not a new detection.</li>
+    <li><strong>Test chunk borders, not camera turns.</strong> Enable <kbd>F3</kbd> + <kbd>G</kbd>. At N − 1, safely cross into each adjacent chunk and wait for a read. Return to the recorded starting chunk between tests, clearing/repeating the baseline so a previous positive does not contaminate the next test. A newly appearing spawner gives a <em>broad</em> travel direction. F3 facing: +X east, −X west, +Z south, −Z north.</li>
+    <li><strong>Resolve diagonals and confirm.</strong> If cardinal tests do not isolate it, test neighboring diagonal chunks where terrain allows; do not jump across unsafe gaps just to finish the test. Travel along the indicated sector, restore travel settings, and scan for the fortress. If you pass the expected area without seeing it, repeat from the new safe position; the spawner can be off to either side.</li>
+  </ol>
+  <table><tr><th>What you see</th><th>What it actually tells you</th><th>Next action</th></tr>
+    <tr><td>Example: first appears at RD 12; absent at RD 11</td><td>You have found a loading boundary, not an exact coordinate</td><td>At RD 11, test adjacent chunks with a fresh baseline</td></tr>
+    <tr><td>Entry newly appears after crossing the east border</td><td>A spawner lies in the newly loaded sector, broadly east; it may be diagonal</td><td>Travel east safely, scan both sides, then refine if needed</td></tr>
+    <tr><td>Entry is present while standing at a Treasure bastion</td><td>Its magma-cube spawner can explain the whole signal</td><td>Do not call it a fortress. Use sightlines or leave its loading area and reset the test</td></tr>
+  </table>
+  <div class="reference-gallery fortress-visuals"><figure><a href="https://www.youtube.com/watch?v=Jdv0JnKp-tY"><img src="assets/references/fortress-pie-tutorial.jpg" alt="Original Nether gameplay preview for the guide’s pie-chart fortress-finding demonstration" width="480" height="360" loading="lazy"></a><figcaption><strong>See the procedure in motion:</strong> the guide’s own pie-ray demonstration covers the profiler read and Treasure false positive. Click to play here; this is the original gameplay preview, not a generated diagram.</figcaption></figure><div class="card"><h4>Jump to the visual cue</h4><p>k4yfour’s concise demonstration shows each operation. These links open the in-site player at the relevant step:</p><ul><li><a href="https://www.youtube.com/watch?v=5LuoaGFCoBU&amp;t=6">0:06 — open the profiler branch</a></li><li><a href="https://www.youtube.com/watch?v=5LuoaGFCoBU&amp;t=19">0:19 — vary render distance / find the boundary</a></li><li><a href="https://www.youtube.com/watch?v=5LuoaGFCoBU&amp;t=32">0:32 — chunk-border direction tests</a></li><li><a href="https://www.youtube.com/watch?v=fw0KzXyEFtY">Marin — advanced diagonal / negative pie-ray</a></li></ul></div></div>
+  <h4>When the pie cannot answer</h4>
+  <ul><li><strong>Treasure contamination:</strong> a magma-cube spawner and a blaze spawner share the entry. An E-counter cluster may suggest a bastion, but neither the slice size nor the entity count proves the spawner’s type. Do not dive into bottom Treasure just to remove this ambiguity while learning.</li><li><strong>Use terrain information:</strong> look from ramparts, follow open sightlines over a lava ocean from protected ground, and check behind terrain as you move. Blaze sounds/fireballs and nether-brick bridges help confirm a nearby fortress; sound direction alone is not a long-range coordinate.</li><li><strong>No signal:</strong> “not loaded here” is not “no fortress in the world.” Move to another safe vantage, note where you searched, and repeat. Avoid repeatedly testing at the same bastion with unchanged conditions.</li><li><strong>Ranked:</strong> use the <a href="https://wiki.mcsrranked.com/gameplay/seed">current seed-filter distance/terrain guarantees</a> as a bounded search aid, not an RSG generation rule. Prioritize visible travel lanes and revisit high ground before committing to a long tunnel.</li></ul>
+  <p class="source">Sources: <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-3-the-nether-part-1-WmN8KSvRDDz">Guide Chapter 3: pie-ray and Treasure</a> · <a href="https://www.youtube.com/watch?v=5LuoaGFCoBU">k4yfour’s fortress-finding demonstration</a>. The latter also covers newer versions; the path and keys above deliberately stay on 1.16.1.</p>
 
   <h3 id="fortress-route">Fortress: 7 rods and out</h3>
   <ul>
@@ -589,7 +612,7 @@ img{max-width:100%}
   <div class="reference-gallery">
     <figure><a href="assets/references/boat-status.png"><img src="assets/references/boat-status.png" alt="Ninjabrain Bot screenshot showing the green boat indicator at the top of the calculator" width="320" height="236" loading="lazy"></a><figcaption><strong>Boat state:</strong> green means a valid boat angle has been supplied. <a href="https://github.com/Ninjabrain1/Ninjabrain-Bot/wiki/Boat-measurements">Official Ninjabrain tool documentation</a> (older UI; see <a href="https://github.com/Ninjabrain1/Ninjabrain-Bot/releases/tag/1.5.1">1.5.1 setting changes</a>).</figcaption></figure>
     <figure><a href="assets/references/eye-center-pixel.jpg"><img src="assets/references/eye-center-pixel.jpg" alt="Original guide screenshot magnifying the ender eye texture so its middle pixel can be identified" width="981" height="837" loading="lazy"></a><figcaption><strong>Find the pixel:</strong> use the left edge of the middle pixel, not the fuzzy outer edge of the eye.</figcaption></figure>
-    <figure><a href="assets/references/eye-pixel-alignment.png"><img src="assets/references/eye-pixel-alignment.png" alt="Guide screenshot marking the correct pixel with a red vertical line aligned to the overlay’s 10-left marker" width="482" height="558" loading="lazy"></a><figcaption><strong>Read the correction:</strong> the author’s red guide line marks “10 left.” Click either screenshot to inspect the original pixels in a new tab.</figcaption></figure>
+    <figure><a href="assets/references/eye-pixel-alignment.png"><img src="assets/references/eye-pixel-alignment.png" alt="Guide screenshot marking the correct pixel with a red vertical line aligned to the overlay’s 10-left marker" width="482" height="558" loading="lazy"></a><figcaption><strong>Read the correction:</strong> the author’s red guide line marks “10 left.” Click either screenshot to enlarge it here; the popup also offers the original image in a new tab.</figcaption></figure>
   </div>
   <p class="source">Pixel images: original draconix/Couriway <a href="https://metafy.gg/guides/view/ultimate-minecraft-speedrun-guide-cIzfjeTmwOm/chapter-1-setup-and-introduction-to-minecr-27gkaYtpx61">guide setup screenshots</a>. These are source-author references, not Mojang-published instructions or generated illustrations. The bot image comes from its maintainers.</p>
 
@@ -838,6 +861,12 @@ file.addEventListener('change',()=>{
   });
 });
 </script>
+<dialog id="imageDialog" aria-labelledby="imageTitle" aria-describedby="imageCaption">
+  <div class="video-heading"><h2 id="imageTitle">Image reference</h2><button id="closeImage" class="ghost" type="button" autofocus>Close image</button></div>
+  <img id="imagePreview" alt="">
+  <p id="imageCaption"></p>
+  <p class="source">Escape or Close returns to the guide. <a id="imageFallback" href="assets/panorama.png" target="_blank" rel="noopener noreferrer">Open original in a new tab</a>.</p>
+</dialog>
 <dialog id="videoDialog" aria-labelledby="videoTitle" aria-describedby="videoHelp">
   <div class="video-heading"><h2 id="videoTitle">Guide video</h2><button id="closeVideo" class="ghost" type="button" autofocus>Close video</button></div>
   <div class="video-stage"><iframe id="videoFrame" title="Guide video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>

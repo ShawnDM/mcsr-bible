@@ -121,11 +121,51 @@
   clear.addEventListener('click', () => clearSearch(true));
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => clearSearch()));
 
+  // Reference images and bastion layouts enlarge; decorative item icons stay inert.
+  document.querySelectorAll('.bastion-route > img').forEach(img => {
+    const link = document.createElement('a');
+    link.href = img.getAttribute('src');
+    link.className = 'route-image';
+    img.replaceWith(link);
+    link.append(img);
+  });
+
   // Real URLs remain as a no-JS/blocked-embed fallback. Section jumps stay in-page.
   document.querySelectorAll('a[href]:not([href^="#"])').forEach(a => {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.title = `${a.textContent.trim() || 'Open image'} (opens in a new tab)`;
+  });
+
+  const imageDialog = document.getElementById('imageDialog');
+  const imagePreview = document.getElementById('imagePreview');
+  const imageCaption = document.getElementById('imageCaption');
+  const imageFallback = document.getElementById('imageFallback');
+  let imageOpener;
+  document.querySelectorAll('a[href]').forEach(link => {
+    const img = link.querySelector('img');
+    if (!img || !/\.(png|jpe?g|webp|gif|svg)$/i.test(new URL(link.href).pathname)) return;
+    link.classList.add('image-link');
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.setAttribute('aria-controls', 'imageDialog');
+    link.title = 'Enlarge image in this page';
+    link.addEventListener('click', event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !imageDialog.showModal) return;
+      event.preventDefault();
+      imageOpener = link;
+      imagePreview.src = link.href;
+      imagePreview.alt = img.alt;
+      imageCaption.textContent = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+      imageFallback.href = link.href;
+      imageDialog.showModal();
+      document.body.classList.add('image-open');
+    });
+  });
+  document.getElementById('closeImage').addEventListener('click', () => imageDialog.close());
+  imageDialog.addEventListener('close', () => {
+    imagePreview.removeAttribute('src');
+    document.body.classList.remove('image-open');
+    imageOpener?.focus({preventScroll: true});
   });
 
   const dialog = document.getElementById('videoDialog');
@@ -145,19 +185,21 @@
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
       event.preventDefault();
       opener = a;
-      title.textContent = a.textContent.trim();
+      title.textContent = a.textContent.trim() || a.querySelector('img')?.alt || 'Video reference';
       frame.title = `Video: ${title.textContent}`;
       fallback.href = a.href;
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      const seconds = Number(url.searchParams.get('t') || url.searchParams.get('start') || 0);
+      const start = Number.isSafeInteger(seconds) && seconds > 0 ? `&start=${seconds}` : '';
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start}`;
       dialog.showModal();
       document.body.classList.add('video-open');
     });
   });
   document.getElementById('closeVideo').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    const box = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
-  });
+  [dialog, imageDialog].forEach(modal => modal.addEventListener('click', event => {
+    const box = modal.getBoundingClientRect();
+    if (event.target === modal && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) modal.close();
+  }));
   dialog.addEventListener('close', () => {
     frame.removeAttribute('src'); // Stop playback and unload YouTube on close/Escape.
     document.body.classList.remove('video-open');

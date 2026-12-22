@@ -10,8 +10,8 @@ An unofficial static field reference for Minecraft Java **1.16.1 RSG + MCSR Rank
 - F3 key combinations plus “press → read → act” interpretation, profiler paths, and caveats
 - Bridge, Housing, Stables, and Treasure identification/route cards, original orientation diagrams, and direct beginner-route video links
 - Ranked, heading-level search results with snippets/highlights, multiword matching, acacia/savanna aliases, keyboard controls, and jumps into collapsed details; personal notes/logs stay out of search
-- In-site video dialog with Escape/close, focus restoration, unload-on-close, and YouTube fallback; ordinary external/image links open new tabs (internal navigation stays in-page)
-- Boat-eye source screenshots, deeper fortress/stronghold guidance, and End setup/perch/swing gameplay references
+- In-site image lightbox and timestamp-aware video dialog with dimmed backdrops, Escape/close, focus restoration, and original-source fallbacks; ordinary external links open new tabs (internal navigation stays in-page)
+- Boat-eye source screenshots; step-by-step bastion → fortress pie-ray with profiler path, chunk-boundary tests, Treasure false-positive handling, visual demonstrations, and separate Ranked/server caveats; End setup/perch/swing gameplay references
 - Responsive layouts, official vanilla item/section art, panorama, and favicon; no custom/generated art except the bastion layouts
 - Per-section notes, persistent checklists/milestones, progress log, and JSON export/import
 
@@ -27,7 +27,7 @@ Open http://localhost:8765. No build step, production dependencies, tracking, or
 
 - `index.html`: semantic content and browser-only personal-data behavior; retains the existing `mcsr-bible-v1` storage key
 - `assets/field-guide.css`: field-guide presentation and responsive/print overrides
-- `assets/interactions.js`: passage search, external links, and on-demand video dialog
+- `assets/interactions.js`: passage search, external links, image lightbox, and on-demand video dialog
 - `assets/`: vanilla art, source screenshots, and bastion layouts; see [asset provenance](assets/README.md)
 - `tests/{smoke,interactions}.cjs`: optional browser regression checks
 
@@ -44,7 +44,7 @@ NODE_PATH=/tmp/mcsr-browser/node_modules node tests/smoke.cjs
 NODE_PATH=/tmp/mcsr-browser/node_modules node tests/interactions.cjs
 ```
 
-Set `BASE_URL` to test another origin or a GitHub Pages-style subpath. Tests check 320–2560px layouts for page overflow, local images, anchor targets, search/jumps/disclosures, notes and partially completed checklist persistence, run logging/deletion, JSON export/import roundtrip, invalid-import rejection, and malformed-storage recovery. Desktop/mobile screenshots are written to `/tmp/mcsr-desktop.png` and `/tmp/mcsr-mobile.png` for manual inspection. The interaction suite additionally checks multiword/alias search, private-note exclusion, disclosure preservation, keyboard jumps, new-tab links, and responsive video lifecycle/focus/fallback behavior. YouTube is stubbed in that test: it does not guarantee third-party playback. These checks supplement, not replace, in-game route practice and manual accessibility/browser testing.
+Set `BASE_URL` to test another origin or a GitHub Pages-style subpath. Tests check 320–2560px layouts for page overflow, local images, anchor targets, search/jumps/disclosures, notes and partially completed checklist persistence, run logging/deletion, JSON export/import roundtrip, invalid-import rejection, and malformed-storage recovery. Desktop/mobile screenshots are written to `/tmp/mcsr-desktop.png` and `/tmp/mcsr-mobile.png` for manual inspection. The interaction suite additionally checks multiword/alias search, private-note exclusion, disclosure preservation, keyboard jumps, new-tab links, image lightbox sizing/backdrop/Escape/fallback behavior, and responsive timestamped-video lifecycle/focus/fallback behavior. YouTube is stubbed in that test: it does not guarantee third-party playback. These checks supplement, not replace, in-game route practice and manual accessibility/browser testing.
 
 ## Deploy on GitHub Pages
 
