@@ -26,10 +26,12 @@ python3 -m http.server 8765
 Open http://localhost:8765. No build step, production dependencies, tracking, or third-party requests on load. External references open only when followed. YouTube embeds are created only on click; linked wiki gameplay clips load only when played. Playback may contact the media provider and depends on its availability/embedding permissions.
 
 - `index.html`: semantic content and browser-only personal-data behavior; retains the existing `mcsr-bible-v1` storage key
+- Light/dark header toggle defaults to the system theme and remembers an explicit choice in `mcsr-bible-theme`, separately from personal notes. System changes are followed until you choose a theme; blocked storage still allows toggling for the current visit.
+- `assets/theme.js`: early theme initialization (before first paint), accessible toggle, and cross-tab preference sync
 - `assets/field-guide.css`: field-guide presentation and responsive/print overrides
 - `assets/interactions.js`: passage search, external links, image lightbox, and on-demand video dialog
 - `assets/`: vanilla art, source screenshots, and bastion layouts; see [asset provenance](assets/README.md)
-- `tests/{smoke,interactions}.cjs`: optional browser regression checks
+- `tests/{smoke,interactions,theme}.cjs`: optional browser regression checks
 
 Notes never leave the visitor’s browser. Export before clearing browser data or changing domains/devices. Import accepts this site’s JSON export format and rejects malformed data. Corrupt or unavailable storage must not prevent reading the reference.
 
@@ -42,9 +44,10 @@ npm install --prefix /tmp/mcsr-browser --no-audit --no-fund playwright
 /tmp/mcsr-browser/node_modules/.bin/playwright install chromium
 NODE_PATH=/tmp/mcsr-browser/node_modules node tests/smoke.cjs
 NODE_PATH=/tmp/mcsr-browser/node_modules node tests/interactions.cjs
+NODE_PATH=/tmp/mcsr-browser/node_modules node tests/theme.cjs
 ```
 
-Set `BASE_URL` to test another origin or a GitHub Pages-style subpath. Tests check 320–2560px layouts for page overflow, local images, anchor targets, search/jumps/disclosures, notes and partially completed checklist persistence, run logging/deletion, JSON export/import roundtrip, invalid-import rejection, and malformed-storage recovery. Desktop/mobile screenshots are written to `/tmp/mcsr-desktop.png` and `/tmp/mcsr-mobile.png` for manual inspection. The interaction suite additionally checks multiword/alias search, private-note exclusion, disclosure preservation, keyboard jumps, new-tab links, image lightbox sizing/backdrop/Escape/fallback behavior, and responsive timestamped-video lifecycle/focus/fallback behavior. YouTube is stubbed in that test: it does not guarantee third-party playback. These checks supplement, not replace, in-game route practice and manual accessibility/browser testing.
+Set `BASE_URL` to test another origin or a GitHub Pages-style subpath. Tests check 320–2560px layouts for page overflow, local images, anchor targets, search/jumps/disclosures, notes and partially completed checklist persistence, run logging/deletion, JSON export/import roundtrip, invalid-import rejection, and malformed-storage recovery. Desktop/mobile screenshots are written to `/tmp/mcsr-desktop.png` and `/tmp/mcsr-mobile.png` for manual inspection. The interaction suite additionally checks multiword/alias search, private-note exclusion, disclosure preservation, keyboard jumps, new-tab links, image lightbox sizing/backdrop/Escape/fallback behavior, and responsive timestamped-video lifecycle/focus/fallback behavior. YouTube is stubbed in that test: it does not guarantee third-party playback. The theme suite covers system defaults/changes, keyboard operation, persistence, cross-tab reset, blocked storage, and responsive controls in both palettes. These checks supplement, not replace, in-game route practice and manual accessibility/browser testing.
 
 ## Deploy on GitHub Pages
 
